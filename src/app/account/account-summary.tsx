@@ -1,29 +1,35 @@
+import { ArrowRight, CircleAlert, CircleCheck, Info, ReceiptText } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useRef } from "react";
 import { dateLabel, money } from "./formatters";
-import { summaryDetails, type SummaryProps } from "./summary-details";
+import type { summaryDetails, SummaryProps } from "./summary-details";
 
-function PreviewAction({ label }: { label: string }) {
+function PreviewAction({ label, detail }: { label: string; detail: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const button = "rounded-lg bg-teal-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-900";
   return (
     <>
-      <button className={button} onClick={() => dialog.current?.showModal()}>{label}</button>
+      <Button onClick={() => dialog.current?.showModal()}>{label} <ArrowRight aria-hidden /></Button>
       <dialog ref={dialog} aria-label={label} className="m-auto w-80 rounded-2xl p-6 backdrop:bg-zinc-900/40">
         <h3 className="text-lg font-semibold">{label}</h3>
+        <p className="mt-3">{detail}</p>
         <p className="my-4 text-sm text-zinc-600">
           This preview is read-only. Payments and account changes are unavailable.
         </p>
-        <form method="dialog"><button className={button}>Close</button></form>
+        <form method="dialog"><Button>Close</Button></form>
       </dialog>
     </>
   );
 }
 
-export function AccountSummary(props: SummaryProps) {
-  const { account } = props;
+type AccountSummaryProps = {
+  account: SummaryProps["account"];
+  summary: ReturnType<typeof summaryDetails>;
+  onPay?: () => void;
+};
+
+export function AccountSummary({ account, summary, onPay }: AccountSummaryProps) {
   const { autopay, payment_plan: plan, customer } = account;
-  const { balance, overdue, upcoming, due, daysLate, atRisk, cutoff, required, pending, scheduled, showPay } =
-    summaryDetails(props);
+  const { balance, overdue, upcoming, due, daysLate, atRisk, cutoff, required, pending, scheduled } = summary;
   const failed = autopay.status === "failed";
   const needsMethod = autopay.enrolled && (!autopay.method_type || !autopay.method_last4);
   const needsEmail = account.paperless_billing && !customer.email;
@@ -46,7 +52,7 @@ export function AccountSummary(props: SummaryProps) {
   if (failed) autopayTitle = "AutoPay failed";
   else if (needsMethod) autopayTitle = "AutoPay details are missing";
 
-  let balanceLabel = "Outstanding balance";
+  let balanceLabel = overdue ? "Total balance" : "Amount due";
   if (balance < 0) balanceLabel = "Account credit";
   else if (balance === 0) balanceLabel = "Current balance";
 
@@ -54,7 +60,7 @@ export function AccountSummary(props: SummaryProps) {
     <section aria-labelledby="balance-title" className="space-y-3">
       {(disconnected || atRisk) && (
         <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-900">
-          <h2 className="font-semibold">{warningTitle}</h2>
+          <h2 className="flex items-center gap-2 font-semibold"><CircleAlert aria-hidden className="size-5 shrink-0" />{warningTitle}</h2>
           <p className="mt-1 text-sm">{instruction}</p>
         </div>
       )}
@@ -70,7 +76,7 @@ export function AccountSummary(props: SummaryProps) {
               Check your payment method before your next bill.
             </p>
           </div>
-          <PreviewAction label="Review payment method" />
+          {onPay && <PreviewAction label="Review payment method" detail={autopayTitle} />}
         </div>
       )}
 
@@ -82,43 +88,69 @@ export function AccountSummary(props: SummaryProps) {
         </div>
       )}
 
-      <div className="rounded-2xl border border-zinc-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-5 p-5 sm:p-7">
-          <div>
-            <h2 id="balance-title" className="text-sm font-medium text-zinc-600">
-              {balanceLabel}
-            </h2>
-            <p className="mt-1 text-4xl font-semibold tracking-tight tabular-nums sm:text-5xl">
-              {money(Math.abs(balance))}
+      <div className="balance rounded-[20px] p-5 sm:px-8 sm:py-7">
+        <div className="min-[701px]:w-[45%]">
+          <h2 id="balance-title" className="flex items-center gap-2 text-sm font-semibold">
+            <ReceiptText aria-hidden className="size-5" /> {balanceLabel}
+          </h2>
+          <p className="mt-1 mb-2 text-5xl font-semibold tracking-tighter sm:text-[58px]">
+            {money(Math.abs(balance))}
+          </p>
+          {balance <= 0 && <p>No outstanding bills</p>}
+          {overdue > 0 && (
+            <p className="font-semibold text-red-800">
+              {money(overdue)} past due{daysLate >= 60 && ` · Oldest bill is ${daysLate} days late`}
             </p>
-          </div>
-          <div className="space-y-1 text-sm">
-            {balance <= 0 && <p className="font-medium text-teal-800">No payment due</p>}
-            {overdue > 0 && (
-              <p className="font-semibold text-red-800">
-                {money(overdue)} past due{daysLate >= 60 && ` · Oldest bill is ${daysLate} days late`}
-              </p>
+          )}
+          {upcoming > 0 && due && (
+            <p>{overdue > 0 ? `${money(upcoming)} due` : "Due"} {dateLabel(due)}</p>
+          )}
+          <div className="mt-5">
+            {onPay ? (
+              <Button onClick={onPay} aria-haspopup="dialog">
+                {atRisk ? "Review overdue amount" : "Pay bill"} <ArrowRight aria-hidden />
+              </Button>
+            ) : failed || needsMethod || autopay.status === "suspended" ? (
+              <PreviewAction label="Review AutoPay" detail={autopayTitle} />
+            ) : scheduled ? (
+              <PreviewAction label="Review scheduled payment" detail={`AutoPay scheduled for ${dateLabel(scheduled)}`} />
+            ) : (
+              <Button onClick={() => document.getElementById("statements")?.focus()}>
+                View statements <ArrowRight aria-hidden />
+              </Button>
             )}
-            {upcoming > 0 && due && (
-              <p className="font-medium">{overdue > 0 ? `${money(upcoming)} due` : "Due"} {dateLabel(due)}</p>
-            )}
-            {scheduled && <p className="text-teal-800">AutoPay scheduled for {dateLabel(scheduled)}</p>}
-            {plan?.status === "active" && (
-              <p className="text-zinc-600">Payment plan · {plan.installments_paid} of {plan.installments_total} installments paid</p>
-            )}
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <a href="#billing-history" className="py-2 text-sm font-semibold text-teal-800 hover:underline">View bills</a>
-            {showPay && <PreviewAction label="Pay now" />}
           </div>
         </div>
-        {pending > 0 && (
-          <p className="border-t border-zinc-200 px-5 py-4 text-sm text-teal-900 sm:px-7">
-            <strong>{money(pending)} payment processing.</strong> Your balance will update when it posts.
-            {pending >= balance && " You don’t need to pay again."}
-          </p>
-        )}
       </div>
+      {pending > 0 && (
+        <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-950">
+          <strong>{money(pending)} payment processing.</strong> Your balance will update when it posts.
+          {pending >= balance && " You don’t need to pay again."}
+        </p>
+      )}
+      {plan?.status === "active" && (
+        <div className="flex gap-3 rounded-xl bg-[#e9f0f4] p-4 text-sm text-[#214559]">
+          <Info aria-hidden className="size-5 shrink-0" />
+          <div>
+            <h3 className="font-semibold">Payment plan active</h3>
+            <p>
+              {plan.next_installment_date && `Next installment of ${money(plan.installment_amount_cents)} due ${dateLabel(plan.next_installment_date)}. `}
+              You’ve paid {plan.installments_paid} of {plan.installments_total} installments.
+            </p>
+          </div>
+        </div>
+      )}
+      {scheduled && (
+        <p className="rounded-xl bg-[#e9f0f4] p-4 text-sm text-[#214559]">
+          <strong>AutoPay scheduled for {dateLabel(scheduled)}.</strong>
+          {!overdue && " No manual payment needed."}
+        </p>
+      )}
+      {balance === 0 && !pending && (
+        <p className="flex items-center gap-2 rounded-xl bg-teal-50 p-4 text-sm text-teal-900">
+          <CircleCheck aria-hidden className="size-5" /> You’re all paid up. No payment is due.
+        </p>
+      )}
     </section>
   );
 }

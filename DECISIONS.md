@@ -10,12 +10,12 @@ Liliane’s AutoPay failed, but another payment covering the balance is processi
 
 ## What changed this month?
 
-The charts and statements share year and service filters. Monthly cost means new charges by statement month. Payments can cover several statements and have no service allocation. The combined view includes taxes and plan installments. Service views count usage by unit and basic charges by description prefix because the fixture lacks a service identifier on those lines. Expanding a row always shows the entire statement.
+The chart and statements share year and service filters. Monthly cost means new charges by statement month. Payments can cover several statements and have no service allocation. The combined view includes taxes and plan installments. Service views count usage by unit and basic charges by description prefix because the fixture lacks a service identifier on those lines. Expanding a row always shows the entire statement.
 
-Separate scales keep gallons and kWh distinct. Dashes indicate missing months, and asterisks flag estimates. The existing API returns up to 36 bills, so the oldest year can be incomplete. Local filtering keeps interactions immediate.
+The chart sits above the statements. Hover, tap or use the arrow keys to see a month’s charges, kWh, gallons and estimates. The Total view also shows payments by UTC posting month on request. Failed, pending and reversed payments are excluded. The page requests up to 36 statements and 50 payments, so older years may be incomplete.
 
 ## Development and next steps
 
-I used Codex to inspect the fixtures, develop the summary, charts and billing calculations in parallel, and check the integrated page with Vitest and Chromium. The implementation keeps the existing mock API and adds no dependencies.
+I used Codex to inspect the fixtures, develop the summary, charts and billing calculations in parallel, and check the integrated page with Vitest and Chromium. The page uses the existing tRPC queries, locally adapted shadcn/ui components and Recharts.
 
 Before production, I would remove staff-only fields from API responses, add explicit service identifiers to charges and test the warning language with customers. The UI omits staff notes, but the mock API still sends them to the browser.

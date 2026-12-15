@@ -1,71 +1,101 @@
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { NativeSelect } from "@/components/ui/native-select";
 import type { Account } from "@/server/domain/account";
 import type { Bill } from "@/server/domain/bill";
+import type { Payment } from "@/server/domain/payment";
 import { BillList } from "./bill-list";
 import { BillingChart } from "./billing-chart";
-import { getHistory, type Service } from "./billing-utils";
+import { getHistory, postedByMonth, type Service } from "./billing-utils";
+import { money } from "./formatters";
 
-const services = { all: "All services", electric: "Electricity", water: "Water" } as const;
+const services = { all: "Total", water: "Water", electric: "Electricity" };
 
 type HistoryProps = {
   bills: Bill[];
+  payments: Payment[];
   currentYear: number;
   account: Account;
+  onPay?: () => void;
 };
 
-export function BillingHistory({ bills, currentYear, account }: HistoryProps) {
+export function BillingHistory({ bills, payments, currentYear, account, onPay }: HistoryProps) {
   const [year, setYear] = useState(currentYear);
   const [service, setService] = useState<Service>("all");
+  const [showPayments, setShowPayments] = useState(false);
   const years = new Set([currentYear, ...bills.map((bill) => Number(bill.statement_date.slice(0, 4)))]);
-  const available = new Set(bills.flatMap((bill) => bill.usage.map((item) => item.service_type)));
   const { months, rows } = getHistory(bills, year, service);
+  const posted = postedByMonth(payments, year);
+  const data = months.map((month, index) => ({
+    ...month,
+    amount: showPayments ? posted[index] : month.cents,
+  }));
+  const total = data.reduce((sum, month) => sum + (month.amount ?? 0), 0);
+  const title = showPayments ? "Payments posted" : service === "all" ? "Total billed" : services[service] + " charges";
 
   return (
-    <section id="billing-history" aria-labelledby="history-title" className="scroll-mt-6 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="history-title" className="sm:mr-auto text-xl font-semibold tracking-tight text-zinc-950">
-          Billing history
-        </h2>
-        <select
-          aria-label="Statement year"
-          value={year}
-          onChange={(event) => setYear(Number(event.target.value))}
-          className="rounded-lg sm:order-last border border-zinc-300 bg-white px-3 py-2 text-sm font-medium"
-        >
-          {[...years].sort((a, b) => b - a).map((value) => <option key={value}>{value}</option>)}
-        </select>
-        <div role="group" aria-label="Filter by service" className="flex w-full rounded-xl border border-zinc-200 bg-zinc-100 p-1 sm:w-auto">
-          {(Object.keys(services) as Service[]).map((key) => {
-            if (key !== "all" && !available.has(key)) return null;
-            return (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={service === key}
-                onClick={() => setService(key)}
-                className="flex-1 cursor-pointer rounded-lg px-2 py-2 text-sm font-medium whitespace-nowrap text-zinc-600 hover:text-teal-800 aria-pressed:bg-white aria-pressed:text-teal-800 aria-pressed:shadow-sm sm:px-4"
-              >
-                {services[key]}
-              </button>
-            );
-          })}
+    <section id="billing-history" aria-labelledby="history-title" className="space-y-5">
+      <Card>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="history-title" className="text-[21px] font-semibold tracking-tight">
+            Costs &amp; consumption
+          </h2>
+          <div className="flex gap-2">
+            <NativeSelect
+              aria-label="Service"
+              value={service}
+              onChange={(event) => {
+                setService(event.target.value as Service);
+                setShowPayments(false);
+              }}
+            >
+              {Object.entries(services).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+            </NativeSelect>
+            <NativeSelect
+              aria-label="Statement year"
+              value={year}
+              onChange={(event) => setYear(Number(event.target.value))}
+            >
+              {[...years].sort((a, b) => b - a).map((value) => <option key={value}>{value}</option>)}
+            </NativeSelect>
+          </div>
         </div>
-      </div>
-      {service !== "all" && (
-        <p className="text-sm text-zinc-600">
-          {services[service]} charges include basic and usage fees. Expand a statement to see all services, taxes and other charges.
-        </p>
-      )}
-      {!rows.length ? (
-        <p role="status" className="rounded-2xl border border-zinc-200 bg-white p-6 text-zinc-600">
-          No matching statements for {year}.
-        </p>
-      ) : (
-        <>
-          <BillingChart key={year + service} months={months} />
-          <BillList rows={rows} account={account} />
-        </>
-      )}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div aria-live="polite">
+            <p className="text-sm text-muted-foreground">{title} · {year}</p>
+            <p className="text-[28px] font-bold tracking-tight">{money(total)}</p>
+          </div>
+          {service === "all" && (
+            <Button variant="outline" onClick={() => setShowPayments(!showPayments)}>
+              {showPayments ? "Show charges" : "Show payments"}
+            </Button>
+          )}
+        </div>
+        {data.some((month) => month.amount !== null) ? (
+          <>
+            <BillingChart key={title + year} data={data} year={year} service={service} showPayments={showPayments} />
+            <p className="text-sm text-muted-foreground">
+              Hover or select a month for usage.{" "}
+              {showPayments
+                ? "Payments and usage are grouped by calendar month."
+                : service === "all"
+                  ? "Includes taxes, fees and plan installments."
+                  : "Service charges exclude taxes, fees and plan installments."}
+            </p>
+          </>
+        ) : (
+          <p role="status">No {showPayments ? "posted payments" : "matching charges"} for {year}.</p>
+        )}
+      </Card>
+      <Card className="gap-2 p-0 sm:p-0">
+        <h2 id="statements" tabIndex={-1} className="scroll-mt-4 px-4 pt-5 text-[21px] font-semibold tracking-tight sm:px-6">
+          Statements
+        </h2>
+        {rows.length ? <BillList rows={rows} account={account} onPay={onPay} /> : (
+          <p className="px-4 pb-6 sm:px-6">No matching statements for {year}.</p>
+        )}
+      </Card>
     </section>
   );
 }
