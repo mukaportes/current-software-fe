@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building the account home · Current Software</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0c1424;--teal:#007585;--rule:#d7e2ea;--soft:#e5f4f6;--muted:#50617b}
+body{margin:0;color:#233152;font:17px/1.6 system-ui,sans-serif;background:#fff}
+main,nav,footer{width:min(1040px,91%);margin:auto}
+nav,footer{display:flex;align-items:center;gap:1.4em;padding:22px 0;font-size:15px}
+nav strong{margin-right:auto;display:flex;align-items:center;gap:9px;color:var(--ink)}
+a{color:var(--teal);text-underline-offset:4px;font-weight:600}
+nav a{text-decoration:none}
+a:hover{text-decoration:underline;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #b95000;outline-offset:4px}
+header{background:#e5f4f6 url('../public/neighborhood.svg') right bottom / 49% auto no-repeat;padding:46px 5%;border-radius:22px}
+h1,h2,h3{color:var(--ink);letter-spacing:-.035em;line-height:1.12;margin:0}
+h1{font-size:clamp(38px,5.6vw,69px);margin:14px 0 20px}
+header p{max-width:48%;margin:0}
+small,time,.axis,code{font:14px/1.5 ui-monospace,monospace;color:var(--muted)}
+section{padding:55px 0 18px}
+h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:23px;letter-spacing:-.02em}
+p{margin:10px 0 16px;max-width:72ch}
+figure{margin:28px 0 38px}
+.track{display:grid;grid-template-columns:clamp(145px,23%,235px) 1fr;align-items:center;font-size:15px}
+.track b{font-weight:550}
+.axis{display:flex;justify-content:space-between;padding-bottom:8px}
+.lane{height:40px;display:flex;align-items:center;background:linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/25% 100%;border-right:1px solid var(--rule)}
+.lane i{display:block;background:var(--teal);height:14px;border-radius:4px;margin-left:calc(var(--start)*100%/36);width:calc(var(--duration)*100%/36)}
+.design i{background:repeating-linear-gradient(120deg,#233152 0 5px,#50617b 5px 7px)}
+figcaption{font-size:15px;color:var(--muted);margin-top:14px}
+article,dl>div,.road{display:grid;grid-template-columns:25% 1fr;gap:12px;padding:25px 0;border-top:1px solid var(--rule)}
+article time{color:var(--teal);font-weight:bold}
+article small{display:block;margin-top:7px}
+details{margin:12px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:650;padding:9px 0;width:fit-content}
+summary:hover{text-decoration:underline}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f8fa;border-left:3px solid var(--teal);margin:4px 0 18px;padding:16px;font:14px/1.6 ui-monospace,monospace}
+article>div{min-width:0}
+dl{margin:26px 0 0}
+dt{overflow-wrap:anywhere}
+dd{margin:0}
+.road{margin-top:22px;padding-bottom:0}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:14px;padding-left:4px}
+li::marker{color:var(--teal)}
+footer{border-top:1px solid var(--rule);justify-content:space-between;flex-wrap:wrap}
+@media(max-width:760px){
+ nav{gap:14px;flex-wrap:wrap;font-size:14px}nav strong{width:100%}
+ header{padding:28px 6% 33vw;background-size:88% auto}
+ header p{max-width:100%}
+ article,dl>div,.road{grid-template-columns:1fr}
+ article small{display:inline;margin-left:10px}
+ .track{grid-template-columns:40% 1fr;font-size:13px}
+ .axis{font-size:11px}
+ section{padding-top:36px}
+}
+@media(max-width:480px){.axis span:nth-child(even){display:none}}
+@media print{body{font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}nav,footer{display:none}article,figure,dl>div,li{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body id="top">
+<nav aria-label="Journal sections">
+<strong><img src="../public/current-mark.png" width="30" height="30" alt="">Current Software</strong>
+<a href="#timeline">Timeline</a><a href="#skills">Skills</a><a href="#next">Next steps</a>
+</nav>
+<main>
+<header>
+<small>15 DEC 2026 &nbsp; / &nbsp; BUILD JOURNAL</small>
+<h1>Building the<br>account home</h1>
+<p>I wanted customers to know what they owe, whether to act today and why their bill changed.</p>
+</header>
+<section id="timeline">
+<h2>Two tracks, one brief</h2>
+<p>I gave Codex the same account brief in two conversations. While one explored five layouts, the other built the billing logic and a working page against the existing mock API.</p>
+<figure>
+<div aria-hidden="true">
+<div class="track"><span></span><div class="axis"><span>19:24</span><span>19:33</span><span>19:42</span><span>19:51</span><span>20:00</span></div></div>
+<div class="track"><b>Plan</b><div class="lane"><i style="--start:0;--duration:1.5"></i></div></div>
+<div class="track design"><b>Design study</b><div class="lane"><i style="--start:3.4;--duration:5.4"></i></div></div>
+<div class="track"><b>FE foundation</b><div class="lane"><i style="--start:4.4;--duration:5.6"></i></div></div>
+<div class="track design"><b>Revise layout</b><div class="lane"><i style="--start:13;--duration:1.15"></i></div></div>
+<div class="track"><b>UI &amp; payments</b><div class="lane"><i style="--start:16;--duration:7.2"></i></div></div>
+<div class="track"><b>Brand styling</b><div class="lane"><i style="--start:23.5;--duration:6"></i></div></div>
+<div class="track"><b>Statement list</b><div class="lane"><i style="--start:33;--duration:2.7"></i></div></div>
+</div>
+<figcaption>About 36 minutes from brief to final PR, including gaps. Design and implementation overlapped for about four minutes. Times are rounded from Codex requests and replies in São Paulo (UTC−3), cross-checked against Git. They measure elapsed time, including agent work. Expand each entry’s prompt to read my original wording, including typos. I normalized chat formatting, shortened skill links to their names and made the local project path relative.</figcaption>
+</figure>
+<article><div><time>19:10–19:12</time><small>~2 min · setup</small></div><div>
+<h3>Get the starter running</h3>
+<p>Before the brief, I investigated a Tailwind native binding error. The app ran on Node 22 while pnpm used Node 18 internally. That explained why I started with the toolchain even though the error pointed at CSS.</p>
+<details>
+<summary>Setup prompt</summary>
+<pre>$principal-engineer investigate why the app running with pnpm dev is returining these errors:
+
+
+
+\`
+```yaml
+Error evaluating Node.js code
+./src/app/globals.css
+
+Open in Editor
+Error: Error evaluating Node.js code
+Error: Cannot find native binding. npm has a bug related to optional dependencies (https://github.com/npm/cli/issues/4828). Please try `npm i` again after removing both package-lock.json and node_modules directory.
+    [at Object.&lt;anonymous&gt; (./node_modules/.pnpm/@tailwindcss+oxide@4.3.3/node_modules/@tailwindcss/oxide/index.js:573:11)]
+    [at Module._compile (node:internal/modules/cjs/loader:1781:14)]
+    [at Object..js (node:internal/modules/cjs/loader:1913:10)]
+    [at Module.load (node:internal/modules/cjs/loader:1505:32
+```</pre>
+</details>
+</div></article>
+<article><div><time>19:24–19:25</time><small>~1 min · planning</small></div><div>
+<h3>Plan the frontend foundation</h3>
+<p>I put unpaid balances and warnings above history. I asked for a plan before implementation and kept the customer switcher so I could compare all eight accounts. The plan used the dataset clock for deadlines and the initial year.</p>
+<details>
+<summary>Frontend foundation prompt</summary>
+<pre># Account Page
+
+I am building the account page for this utilities service platform described in the repo, which is the one users will see after logging in to the platform.
+
+The current app makes possible to switch the logged user so we can preview how this new page look like.
+
+### Page sections
+
+Users should be able to see:
+- [TOP] Unpaid bills and warnings
+    - this is top priority since it requires actions from the users
+    - it could be unpaid bills, services that will be cut due to being 60-90 days due
+    - warnings are related to payment info (for auto pay bills) or any other missing information or actions needed from the user
+- [MID] Bills history and chart
+    - list the bills (from this year with the possibility to view past years besides the current one)
+    - have the ability to filter by type (water and electricity)
+    - chart should have consumption and money spent for each month of the selected year
+
+### Instructions
+- Use @principal-engineer skill to research the repo, docs and requirements, then come up with the action list to implement it; use the same mocked BE as it is in place right now, focus on UI/UX only
+- Provide the acxtion plan for me to approve
+- When approved, orchestrate the tasks implementation using sub agents when possible to parallelize work
+- When work is done, open a PR to Main containing the page with the two sections</pre>
+</details>
+</div></article>
+<article><div><time>19:27–19:33</time><small>~5 min · design</small></div><div>
+<h3>Compare five ways to read a bill</h3>
+<p>I asked for an interactive study so I could try the same tasks in Overview, Ledger, Calendar, Services and Timeline. <a href="account.html">Explore the five layouts</a> and their design notes. Overview now includes my later revisions.</p>
+<details>
+<summary>Design research prompt</summary>
+<pre># Account Page
+
+I am building the account page for this utilities service platform described in the repo, which is the one users will see after logging in to the platform.
+
+The current app makes possible to switch the logged user so we can preview how this new page look like.
+
+### Page sections
+
+Users should be able to see:
+- [TOP] Unpaid bills and warnings
+    - this is top priority since it requires actions from the users
+    - it could be unpaid bills, services that will be cut due to being 60-90 days due
+    - warnings are related to payment info (for auto pay bills) or any other missing information or actions needed from the user
+- [MID] Bills history and chart
+    - list the bills (from this year with the possibility to view past years besides the current one)
+    - have the ability to filter by type (water and electricity)
+    - chart should have consumption and money spent for each month of the selected year
+
+### Instruction
+
+- Use $design-research and $ui-ux-pro-max to research and provide 5 alternatives in terms of UI/UX (unique among each other - avoid alternatives that share the same layout)
+- Provide an html stored in a folder `docs` inside the repo to preview the UI/UX alternatives
+- Each should rely on some UI lib that is compatible to the ones in use by the repo (if there is any like MUI or shadcn, use the existing; if not, propose the best one based on the preview UI proposals)</pre>
+</details>
+</div></article>
+<article><div><time>19:28–19:34</time><small>~6 min · foundation</small></div><div>
+<h3>Split the work at the data boundary</h3>
+<p>After approving the plan, I had Codex run three agents concurrently. One built the summary and warnings (~4 min), one calculated monthly totals (~2 min) and one built the chart, filters and expandable statements (~3 min). Integration and checks fit inside the same six-minute window.</p>
+<p>Garrick’s bills carry balances forward, so summing unpaid statements would count some debt twice. His notice also gives a cutoff date before my proposed 60-day rule would trigger. I used the account balance and the actual notice. For Liliane, a payment in progress covers the failed AutoPay, so the page explains both events and suppresses another payment prompt.</p>
+<details>
+<summary>Approval message</summary>
+<pre>Approved; main was update with the local code changes though -- no impact, just letting you know</pre>
+</details>
+<small>41486af · e79b4b4 · PR #1</small>
+</div></article>
+<article><div><time>19:37–19:38</time><small>~1 min · revision</small></div><div>
+<h3>Give one chart the full width</h3>
+<p>I chose Overview and moved costs above statements. A single chart makes the monthly pattern easy to scan. Selecting Total, Water or Electricity changes the series. Hover, tap or keyboard focus reveals gallons and kWh without putting different units on one axis.</p>
+<details>
+<summary>Layout revision prompt</summary>
+<pre>I will select the first one with some changes:
+
+- add the costs &amp; consumption section oin top of statements, not beside it
+- Instead of having the three different charts, I want just one where you can see the total spent and then when you hove in a month's bar, you can see the consumption in gal/kwh; then you can navigate through total, water and electricity using a select component</pre>
+</details>
+</div></article>
+<article><div><time>19:40–19:44</time><small>~4 min · integration</small></div><div>
+<h3>Separate charges from payments</h3>
+<p>I brought the selected layout into the app with shadcn/ui and Recharts. A payment can settle several bills, so the chart defaults to new charges by statement month. The Total view can also show posted payments by month. Payments have no service allocation.</p>
+<details>
+<summary>Implementation prompt</summary>
+<pre>awesome; now implement the layout from proposal 1 into the code of the repo</pre>
+</details>
+<details>
+<summary>Implementation follow-up</summary>
+<pre>Now implement the updated proposal 1 in the repo using shadcn/ui and Recharts, connecting it to the existing APIs and keeping the customer switcher working.</pre>
+</details>
+</div></article>
+<article><div><time>19:45–19:47</time><small>~2 min · payment UX</small></div><div>
+<h3>Reuse the payment preview</h3>
+<p>I connected eligible unpaid rows and the main Pay bill button to one dialog. Both show the outstanding account balance and a mock QR code. Scanning it cannot move money. That leaves a product question about what a row-level payment should cover.</p>
+<details>
+<summary>Payment preview prompt</summary>
+<pre>now implement the following:
+
+- add a QR code so users can easily pay it (its mocked for now) to the pay modal opened when I click Pay bill
+- add a pay button to a bill in the list that is unpaid; it will then take users to the same pay modal from the "pay bill" btn click</pre>
+</details>
+<small>111e5e9 · PR #2</small>
+</div></article>
+<article><div><time>19:47–19:54</time><small>~6 min · identity</small></div><div>
+<h3>Match Current Software</h3>
+<p>I used the company site to choose the logo, type, teal actions and chart colors. The portal pairs Schibsted Grotesk headings with Hanken Grotesk body text. I kept the billing rules intact and checked the responsive layouts across the eight accounts.</p>
+<details>
+<summary>Brand styling prompt</summary>
+<pre>$ui-ux-pro-max use the $principal-engineer to assist in updating the theme/visual identity to the actual company identity; use [https://currentsoftware.app/](https://currentsoftware.app/) as a ref</pre>
+</details>
+<small>3711ec5 · PR #3</small>
+</div></article>
+<article><div><time>19:57–20:00</time><small>~3 min · refinement</small></div><div>
+<h3>Make a long statement list easier to scan</h3>
+<p>I reduced the visual weight of Pay, labeled water and electricity in Total view and limited each page to ten statements. Filters reset the list to page one. The chart still uses the full filtered dataset. The final run passed 15 tests, lint, type checking, a production build and desktop and mobile browser checks.</p>
+<details>
+<summary>Statement list prompt</summary>
+<pre>$design-taste-frontend
+
+- improve the pay button design on the bills list; its big and not looking right/fitting the layout
+- add labels to the bills in the list when total is set and both electricity and water bills are listed
+- add pagination to the bills list; list only the first ten (use $principal-engineer to do core changes for pagination)</pre>
+</details>
+<small>58aca85 · PR #4</small>
+<p><strong>Branch note.</strong> PR #4 merged into the theme branch after PR #3 had merged into main. The pagination changes are absent from the main snapshot at <code>ceedbf9</code>.</p>
+</div></article>
+</section>
+<section id="skills">
+<h2>How I used Codex</h2>
+<p>I set the priorities, approved the plan and picked the layout. These five skills guided the work. Each link opens the saved instructions in <code>.skills/</code>.</p>
+<dl>
+<div><dt><a href="../.skills/principal-engineer/SKILL.md">principal-engineer</a></dt><dd>Diagnosed the dev environment, traced the mock queries, planned the parallel tasks and kept pagination separate from chart aggregation.</dd></div>
+<div><dt><a href="../.skills/design-research/SKILL.md">design-research</a></dt><dd>Guided the billing pattern research and the five-layout HTML study so I could compare reading order and interaction costs.</dd></div>
+<div><dt><a href="../.skills/ui-ux-pro-max/SKILL.md">ui-ux-pro-max</a></dt><dd>Informed the chart and component choices, responsive behavior and translation of Current’s identity into portal styles.</dd></div>
+<div><dt><a href="../.skills/open-code-review-delegate/SKILL.md">open-code-review-delegate</a></dt><dd>Used Open Code Review’s CLI to select files for Codex to inspect before delivery. The first review covered nine files. The pagination review covered three.</dd></div>
+<div><dt><a href="../.skills/design-taste-frontend/SKILL.md">design-taste-frontend</a></dt><dd>Guided the last pass on statement density, service labels and Pay button proportions. I also used it to lay out this journal.</dd></div>
+</dl>
+</section>
+<section id="next">
+<h2>What I’d do next</h2>
+<div class="road"><h3>Decisions to make</h3><ul>
+<li><strong>Payment scope.</strong> Should Pay on a statement cover that bill, the past-due portion or the full balance? Test the wording and amount with customers before enabling real payments.</li>
+<li><strong>Settings.</strong> Which personal details can customers edit? Can they replace or remove the default payment method while AutoPay is active? Agree on verification and confirmation steps.</li>
+<li><strong>Warnings.</strong> Test whether customers can identify the cutoff date, required amount and next action when a payment is pending. Decide when to offer support.</li>
+<li><strong>History.</strong> How far back should customers be able to compare usage? Decide how to identify partial years, estimates and charges that cannot be assigned to a service.</li>
+</ul></div>
+<div class="road"><h3>Frontend priorities</h3><ul>
+<li><strong>Build Settings.</strong> Add account navigation, editable personal and contact information, saved payment methods and AutoPay preferences. Prototype validation, confirmation, failed saves and unsaved changes.</li>
+<li><strong>Add Playwright coverage.</strong> Turn the manual scenarios into desktop and mobile tests. Switch customers, verify warnings, compare the two payment entry points, change filters and check pagination resets without changing totals.</li>
+<li><strong>Set up GitHub Actions.</strong> On pull requests, install with the pinned pnpm version and frozen lockfile, run lint, typecheck, Vitest and a production build, then run Playwright against the built app. Save traces on failure.</li>
+<li><strong>Check accessibility.</strong> Test keyboard navigation, dialog focus return, chart text alternatives, screen reader announcements, contrast and 200% zoom. Add automated accessibility checks alongside the browser tests.</li>
+<li><strong>Review SEO and privacy.</strong> Keep private account and preview pages out of search results. Check titles and descriptions for sensitive details. Reserve canonical links and sitemap entries for public pages.</li>
+<li><strong>Deploy a preview.</strong> Use sample accounts only. Smoke-test deep links, loading and error states on the hosted build. Before a customer release, exclude developer controls, confirm staff data stays out of browser responses and rehearse rollback.</li>
+<li><strong>Review scalability.</strong> The current UI can fetch up to 36 statements and 50 payments. Profile a longer history and multiple properties. Measure chart rendering, bundle size and cache growth. Keep year totals independent of visible rows as history grows.</li>
+</ul></div>
+</section>
+</main>
+<footer><a href="../DECISIONS.md">Billing decisions</a><a href="account.html">Design study</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
