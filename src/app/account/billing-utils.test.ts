@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vitest";
+import { billSchema } from "@/server/domain/bill";
+import fixture from "../../../data/accounts/acct_48xuphizy7.json";
+import { getHistory } from "./billing-utils";
+
+const bills = billSchema.array().parse(fixture.bills);
+const december = bills[bills.length - 1];
+
+describe("billing history", () => {
+  it("groups by statement date and excludes balances carried forward", () => {
+    const overdue = { ...december, total_due_cents: 45000 };
+    const { rows, months } = getHistory([...bills.slice(0, -1), overdue], 2026, "all");
+    expect(rows).toHaveLength(12);
+    expect(rows[0].bill).toBe(overdue);
+    expect(months[11]).toEqual({
+      month: 12, cents: 34291, electric: 1286, water: 3614, estimated: false,
+    });
+  });
+
+  it("combines meters and usage tiers but keeps taxes and plan payments out of each utility", () => {
+    const electric = getHistory([december], 2026, "electric");
+    const water = getHistory([december], 2026, "water");
+    expect(electric.rows[0]).toMatchObject({ cents: 19848, electric: 1286, water: null });
+    expect(water.rows[0]).toMatchObject({ cents: 3068, electric: null, water: 3614 });
+  });
+
+  it("distinguishes a missing month from an estimated zero and omits absent services", () => {
+    const bill = {
+      ...december,
+      is_estimated: true,
+      new_charges_cents: 0,
+      line_items: [],
+      usage: [{ ...december.usage[0], quantity: 0, read_type: "estimated" as const }],
+    };
+    const { months } = getHistory([bill], 2026, "electric");
+    expect(months).toHaveLength(12);
+    expect(months[0]).toMatchObject({ cents: null, electric: null, estimated: false });
+    expect(months[11]).toMatchObject({ cents: 0, electric: 0, estimated: true });
+    expect(getHistory([bill], 2026, "water").rows).toEqual([]);
+  });
+
+  it("combines multiple statements in one month and scopes estimates to the selected service", () => {
+    const extra = {
+      ...december,
+      statement_date: "2026-12-31",
+      is_estimated: true,
+      usage: december.usage.map((reading) => reading.service_type === "water"
+        ? { ...reading, read_type: "estimated" as const }
+        : reading),
+    };
+    const statements = [december, extra];
+    expect(getHistory(statements, 2026, "all").months[11]).toMatchObject({
+      cents: 68582, electric: 2572, water: 7228, estimated: true,
+    });
+    expect(getHistory(statements, 2026, "electric").months[11].estimated).toBe(false);
+    expect(getHistory(statements, 2026, "water").months[11].estimated).toBe(true);
+  });
+});
