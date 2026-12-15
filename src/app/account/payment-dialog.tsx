@@ -19,13 +19,13 @@ export function PaymentDialog({ ref, summary }: PaymentDialogProps) {
       ref={ref}
       aria-labelledby="payment-title"
       aria-describedby="payment-note"
-      className="m-auto w-[min(24rem,92vw)] rounded-[20px] bg-white p-6 text-center text-foreground shadow-xl backdrop:bg-zinc-950/50"
+      className="m-auto w-[min(24rem,92vw)] rounded-panel bg-white p-6 text-center text-foreground shadow-xl backdrop:bg-heading/50"
     >
       <h2 id="payment-title" className="text-xl font-semibold">Pay bill</h2>
       <p className="mt-4 text-sm text-muted-foreground">
         {scheduled ? "Past due" : "Account balance"}{pending > 0 && " after pending payments"}
       </p>
-      <p className="text-4xl font-semibold tracking-tight">{formatted}</p>
+      <p className="font-display text-[min(2.25rem,10vw)] font-bold text-heading tracking-tight">{formatted}</p>
       {atRisk && required > 0 && (
         <p className="mt-2 text-sm text-red-800">Disconnection notice amount · {money(required)}</p>
       )}
