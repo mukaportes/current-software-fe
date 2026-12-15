@@ -92,7 +92,9 @@ export function BillingHistory({ bills, payments, currentYear, account, onPay }:
         <h2 id="statements" tabIndex={-1} className="scroll-mt-4 px-4 pt-5 text-[21px] text-heading sm:px-6">
           Statements
         </h2>
-        {rows.length ? <BillList rows={rows} account={account} onPay={onPay} /> : (
+        {rows.length ? (
+          <BillList key={`${year}-${service}`} rows={rows} showLabels={service === "all"} account={account} onPay={onPay} />
+        ) : (
           <p className="px-4 pb-6 sm:px-6">No matching statements for {year}.</p>
         )}
       </Card>
