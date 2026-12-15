@@ -1,0 +1,2438 @@
+{
+  "account": {
+    "account_id": "acct_8w974uio8r",
+    "account_number": "3312543787",
+    "status": "active",
+    "account_type": "residential",
+    "rate_class": "RES-1",
+    "opened_at": "2016-10-29",
+    "closed_at": null,
+    "billing_cycle_day": 10,
+    "current_balance_cents": 31870,
+    "past_due_cents": 0,
+    "deposit_held_cents": 0,
+    "paperless_billing": false,
+    "tax_exempt": false,
+    "medical_certificate_on_file": false,
+    "legacy_system_id": "LGCY-1382018",
+    "external_ref": null,
+    "created_by": "agent:jlee",
+    "updated_at": "2026-11-29T10:00:00Z",
+    "customer": {
+      "customer_id": "cust_jin8vbo0dc",
+      "first_name": "Quinton",
+      "last_name": "Schmitt",
+      "email": "fidel_marquardt37@example.com",
+      "phone_primary": "(971) 555-0189",
+      "phone_secondary": null,
+      "preferred_language": "en",
+      "preferred_contact_method": "sms",
+      "mailing_address": {
+        "line1": "981 Jackson Street",
+        "line2": null,
+        "city": "Portland",
+        "state": "OR",
+        "postal_code": "97412"
+      },
+      "customer_since": "2016-10-29",
+      "marketing_opt_in": false,
+      "identity_verified": true,
+      "last_verified_at": "2026-10-19T15:00:00Z"
+    },
+    "autopay": {
+      "enrolled": true,
+      "method_type": "bank_account",
+      "method_last4": "2788",
+      "status": "active",
+      "draft_day": null,
+      "last_attempt_at": "2026-12-01T06:02:00Z",
+      "last_failure_reason": null,
+      "next_scheduled_date": "2026-12-31"
+    },
+    "premises": [
+      {
+        "premise_id": "prem_be7znxasro",
+        "service_address": {
+          "line1": "981 Jackson Street",
+          "line2": null,
+          "city": "Portland",
+          "state": "OR",
+          "postal_code": "97412"
+        },
+        "premise_type": "residential",
+        "service_start_date": "2016-10-29",
+        "service_end_date": null,
+        "access_instructions": "Meter on north side behind locked gate. Large aggressive dog — call ahead.",
+        "meters": [
+          {
+            "meter_id": "mtr_ye4oqk7ibf",
+            "serial_number": "E67242179",
+            "service_type": "electric",
+            "unit": "kWh",
+            "multiplier": 1,
+            "installed_at": "2014-10-20",
+            "status": "active",
+            "read_method": "manual"
+          }
+        ]
+      }
+    ],
+    "payment_plan": null,
+    "collections_risk_score": 9,
+    "internal_flags": []
+  },
+  "bills": [
+    {
+      "bill_id": "bill_v1yom98xar",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2024-07-10",
+      "period_start": "2024-06-10",
+      "period_end": "2024-07-09",
+      "due_date": "2024-07-31",
+      "previous_balance_cents": 0,
+      "payments_received_cents": 0,
+      "new_charges_cents": 6926,
+      "total_due_cents": 6926,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_qo9v61phud",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (30 days)",
+          "quantity": 30,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1350
+        },
+        {
+          "line_id": "li_6uj6pilgtt",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 432,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 5184
+        },
+        {
+          "line_id": "li_p3uopdvq4e",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 392
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 432,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_8161escfoi",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2024-08-10",
+      "period_start": "2024-07-10",
+      "period_end": "2024-08-09",
+      "due_date": "2024-08-31",
+      "previous_balance_cents": 6926,
+      "payments_received_cents": 6926,
+      "new_charges_cents": 8220,
+      "total_due_cents": 8220,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_efs7tnfg9r",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_iblzfxc17f",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_70wuq642qx",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 20,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 360
+        },
+        {
+          "line_id": "li_f4icdmp31z",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 465
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 520,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_irxwtv7aad",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2024-09-10",
+      "period_start": "2024-08-10",
+      "period_end": "2024-09-09",
+      "due_date": "2024-10-01",
+      "previous_balance_cents": 8220,
+      "payments_received_cents": 8220,
+      "new_charges_cents": 9823,
+      "total_due_cents": 9823,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_tct0b8826j",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_afdvwhb3y2",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_aab5s4m42w",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 104,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 1872
+        },
+        {
+          "line_id": "li_6tj2y8u6u0",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 556
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 604,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_s63vco0ob2",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2024-10-10",
+      "period_start": "2024-09-10",
+      "period_end": "2024-10-09",
+      "due_date": "2024-10-31",
+      "previous_balance_cents": 9823,
+      "payments_received_cents": 9823,
+      "new_charges_cents": 9985,
+      "total_due_cents": 9985,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_c16ey5r3zd",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (30 days)",
+          "quantity": 30,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1350
+        },
+        {
+          "line_id": "li_rcm65xxvmt",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_2cbmc5ltd4",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 115,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 2070
+        },
+        {
+          "line_id": "li_78anlpdt7g",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 565
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 615,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_1eogqcm6qj",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2024-11-10",
+      "period_start": "2024-10-10",
+      "period_end": "2024-11-09",
+      "due_date": "2024-12-01",
+      "previous_balance_cents": 9985,
+      "payments_received_cents": 9985,
+      "new_charges_cents": 13849,
+      "total_due_cents": 13849,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_jj75wbdrcy",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_qlv19g8qxf",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_cyghcwkrtc",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 315,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 5670
+        },
+        {
+          "line_id": "li_fudsxmqsue",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 784
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 815,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_ofypxi91q4",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2024-12-10",
+      "period_start": "2024-11-10",
+      "period_end": "2024-12-09",
+      "due_date": "2024-12-31",
+      "previous_balance_cents": 13849,
+      "payments_received_cents": 13849,
+      "new_charges_cents": 14736,
+      "total_due_cents": 14736,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_z8nuj5qlqr",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (30 days)",
+          "quantity": 30,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1350
+        },
+        {
+          "line_id": "li_zkcn2w4btl",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_ehucv3ru6f",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 364,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 6552
+        },
+        {
+          "line_id": "li_5pjm771bku",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 834
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 864,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_411u41fu9f",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2025-01-10",
+      "period_start": "2024-12-10",
+      "period_end": "2025-01-09",
+      "due_date": "2025-01-31",
+      "previous_balance_cents": 14736,
+      "payments_received_cents": 14736,
+      "new_charges_cents": 15566,
+      "total_due_cents": 15566,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_i7s63fnf9k",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_cxxibq1hcx",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_0jqh3zim8h",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 405,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 7290
+        },
+        {
+          "line_id": "li_f23u87ir2k",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 881
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 905,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_h8m1bg5z74",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2025-02-10",
+      "period_start": "2025-01-10",
+      "period_end": "2025-02-09",
+      "due_date": "2025-03-03",
+      "previous_balance_cents": 15566,
+      "payments_received_cents": 15566,
+      "new_charges_cents": 13067,
+      "total_due_cents": 13067,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_rabx2hwlj8",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_cuki30ydl2",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_oxk4krevnw",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 274,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 4932
+        },
+        {
+          "line_id": "li_m4b7wroa6r",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 740
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 774,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_v5lnfpei0o",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2025-03-10",
+      "period_start": "2025-02-10",
+      "period_end": "2025-03-09",
+      "due_date": "2025-03-31",
+      "previous_balance_cents": 13067,
+      "payments_received_cents": 13067,
+      "new_charges_cents": 11760,
+      "total_due_cents": 11760,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_dx9bprx7sq",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (28 days)",
+          "quantity": 28,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1260
+        },
+        {
+          "line_id": "li_2daaznpzds",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_fv6y7brelg",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 213,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 3834
+        },
+        {
+          "line_id": "li_q82ah6ce2k",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 666
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 713,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_glf0s0rwfj",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2025-04-10",
+      "period_start": "2025-03-10",
+      "period_end": "2025-04-09",
+      "due_date": "2025-05-01",
+      "previous_balance_cents": 11760,
+      "payments_received_cents": 11760,
+      "new_charges_cents": 12036,
+      "total_due_cents": 12036,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_2jfv7tk1yi",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_agua64asg8",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_5bxczh6wgp",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 220,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 3960
+        },
+        {
+          "line_id": "li_z13pa610r4",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 681
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 720,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_zmdr6dcfsh",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2025-05-10",
+      "period_start": "2025-04-10",
+      "period_end": "2025-05-09",
+      "due_date": "2025-05-31",
+      "previous_balance_cents": 12036,
+      "payments_received_cents": 12036,
+      "new_charges_cents": 9012,
+      "total_due_cents": 9012,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_k25fi9b3ay",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (30 days)",
+          "quantity": 30,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1350
+        },
+        {
+          "line_id": "li_yckw0ty35y",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_j09goqzajj",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 64,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 1152
+        },
+        {
+          "line_id": "li_e6zuhl8jpi",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 510
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 564,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_gkz8opl3o2",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2025-06-10",
+      "period_start": "2025-05-10",
+      "period_end": "2025-06-09",
+      "due_date": "2025-07-01",
+      "previous_balance_cents": 9012,
+      "payments_received_cents": 9012,
+      "new_charges_cents": 7495,
+      "total_due_cents": 7495,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_pd3gev8yy8",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_cwyfbio9q1",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 473,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 5676
+        },
+        {
+          "line_id": "li_1dcbhb6bze",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 424
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 473,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_qoz8nlw5rk",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2025-07-10",
+      "period_start": "2025-06-10",
+      "period_end": "2025-07-09",
+      "due_date": "2025-07-31",
+      "previous_balance_cents": 7495,
+      "payments_received_cents": 7495,
+      "new_charges_cents": 7130,
+      "total_due_cents": 7130,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_ep7dezys82",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (30 days)",
+          "quantity": 30,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1350
+        },
+        {
+          "line_id": "li_b9iruucob2",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 448,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 5376
+        },
+        {
+          "line_id": "li_p0eboratag",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 404
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 448,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_xlup4q9ncz",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2025-08-10",
+      "period_start": "2025-07-10",
+      "period_end": "2025-08-09",
+      "due_date": "2025-08-31",
+      "previous_balance_cents": 7130,
+      "payments_received_cents": 7130,
+      "new_charges_cents": 7915,
+      "total_due_cents": 7915,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_vp3rtr4nuk",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_ngj1n2faj4",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_os535vjg3n",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 4,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 72
+        },
+        {
+          "line_id": "li_vtm241949d",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 448
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 504,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_wtr1ufcj3r",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2025-09-10",
+      "period_start": "2025-08-10",
+      "period_end": "2025-09-09",
+      "due_date": "2025-10-01",
+      "previous_balance_cents": 7915,
+      "payments_received_cents": 7915,
+      "new_charges_cents": 9041,
+      "total_due_cents": 9041,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_dtpg1fgxnb",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_i2zchconp9",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_b4n1lvwgg2",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 63,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 1134
+        },
+        {
+          "line_id": "li_ot8fuv8j63",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 512
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 563,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_85olrbgeza",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2025-10-10",
+      "period_start": "2025-09-10",
+      "period_end": "2025-10-09",
+      "due_date": "2025-10-31",
+      "previous_balance_cents": 9041,
+      "payments_received_cents": 9041,
+      "new_charges_cents": 9527,
+      "total_due_cents": 9527,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_qo7c44ouym",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (30 days)",
+          "quantity": 30,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1350
+        },
+        {
+          "line_id": "li_63tkmspu2q",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_uanby1k5p6",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 91,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 1638
+        },
+        {
+          "line_id": "li_8hw75riw5n",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 539
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 591,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_brxx6vq929",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2025-11-10",
+      "period_start": "2025-10-10",
+      "period_end": "2025-11-09",
+      "due_date": "2025-12-01",
+      "previous_balance_cents": 9527,
+      "payments_received_cents": 9527,
+      "new_charges_cents": 12265,
+      "total_due_cents": 12265,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_53fs54n736",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_xtcnjoom91",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_gwktz5oozz",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 232,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 4176
+        },
+        {
+          "line_id": "li_o8s3swdmff",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 694
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 732,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_djzhtfslve",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2025-12-10",
+      "period_start": "2025-11-10",
+      "period_end": "2025-12-09",
+      "due_date": "2025-12-31",
+      "previous_balance_cents": 12265,
+      "payments_received_cents": 12265,
+      "new_charges_cents": 14564,
+      "total_due_cents": 14564,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_z79nywis4z",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (30 days)",
+          "quantity": 30,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1350
+        },
+        {
+          "line_id": "li_y5a39td3cz",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_me5zta224k",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 355,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 6390
+        },
+        {
+          "line_id": "li_xhugpq6dm2",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 824
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 855,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_cyjmj4d3mg",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2026-01-10",
+      "period_start": "2025-12-10",
+      "period_end": "2026-01-09",
+      "due_date": "2026-01-31",
+      "previous_balance_cents": 14564,
+      "payments_received_cents": 14564,
+      "new_charges_cents": 15890,
+      "total_due_cents": 15890,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_00lgi0fpfq",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_8tl78mte9v",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_ogh7mczhhk",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 422,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 7596
+        },
+        {
+          "line_id": "li_xsgplh6g8w",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 899
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 922,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_w3xts7suay",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2026-02-10",
+      "period_start": "2026-01-10",
+      "period_end": "2026-02-09",
+      "due_date": "2026-03-03",
+      "previous_balance_cents": 15890,
+      "payments_received_cents": 15890,
+      "new_charges_cents": 13048,
+      "total_due_cents": 13048,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_romw2b8zeq",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_o78ae80vyc",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_c0ot55sm1m",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 273,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 4914
+        },
+        {
+          "line_id": "li_bdrteyerhw",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 739
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 773,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_8pv4vl4f5p",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2026-03-10",
+      "period_start": "2026-02-10",
+      "period_end": "2026-03-09",
+      "due_date": "2026-03-31",
+      "previous_balance_cents": 13048,
+      "payments_received_cents": 13048,
+      "new_charges_cents": 12447,
+      "total_due_cents": 12447,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_oirh5n6vm5",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (28 days)",
+          "quantity": 28,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1260
+        },
+        {
+          "line_id": "li_yi2m9stzig",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_r4jj3fuu33",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 249,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 4482
+        },
+        {
+          "line_id": "li_9v4p3mcs8n",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 705
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 749,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_46h27xzdxj",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2026-04-10",
+      "period_start": "2026-03-10",
+      "period_end": "2026-04-09",
+      "due_date": "2026-05-01",
+      "previous_balance_cents": 12447,
+      "payments_received_cents": 12447,
+      "new_charges_cents": 10491,
+      "total_due_cents": 10491,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_8shc38ya6g",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_b1bjjcgyd9",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_8gr7p0frck",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 139,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 2502
+        },
+        {
+          "line_id": "li_7q1u7vcqbw",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 594
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 639,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_uiik67bl74",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2026-05-10",
+      "period_start": "2026-04-10",
+      "period_end": "2026-05-09",
+      "due_date": "2026-05-31",
+      "previous_balance_cents": 10491,
+      "payments_received_cents": 10491,
+      "new_charges_cents": 8974,
+      "total_due_cents": 8974,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_203exmsgd3",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (30 days)",
+          "quantity": 30,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1350
+        },
+        {
+          "line_id": "li_vs6ihmykj1",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_261qq4u5a8",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 62,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 1116
+        },
+        {
+          "line_id": "li_d9hez251m1",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 508
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 562,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_jqrl6sp3g6",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2026-06-10",
+      "period_start": "2026-05-10",
+      "period_end": "2026-06-09",
+      "due_date": "2026-07-01",
+      "previous_balance_cents": 8974,
+      "payments_received_cents": 8974,
+      "new_charges_cents": 8106,
+      "total_due_cents": 8106,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_xn3y9ce1h4",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_ecrs5dd5sp",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_6d3m4zsekw",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 14,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 252
+        },
+        {
+          "line_id": "li_j6dunnvwx3",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 459
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 514,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_fhsdfdditd",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2026-07-10",
+      "period_start": "2026-06-10",
+      "period_end": "2026-07-09",
+      "due_date": "2026-07-31",
+      "previous_balance_cents": 8106,
+      "payments_received_cents": 8106,
+      "new_charges_cents": 7486,
+      "total_due_cents": 7486,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_x2jln9du7t",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (30 days)",
+          "quantity": 30,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1350
+        },
+        {
+          "line_id": "li_krp7kvfyg5",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 476,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 5712
+        },
+        {
+          "line_id": "li_eybvvc2qbs",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 424
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 476,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_ncxw71qtyw",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2026-08-10",
+      "period_start": "2026-07-10",
+      "period_end": "2026-08-09",
+      "due_date": "2026-08-31",
+      "previous_balance_cents": 7486,
+      "payments_received_cents": 7486,
+      "new_charges_cents": 8468,
+      "total_due_cents": 8468,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_1pji8q66ga",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_8nntf29zlp",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_0i1kxyjgyo",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 33,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 594
+        },
+        {
+          "line_id": "li_2g8ggkc5it",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 479
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 533,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_j90q1ljyh2",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2026-09-10",
+      "period_start": "2026-08-10",
+      "period_end": "2026-09-09",
+      "due_date": "2026-10-01",
+      "previous_balance_cents": 8468,
+      "payments_received_cents": 8468,
+      "new_charges_cents": 8621,
+      "total_due_cents": 8621,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_uov7v2vbbi",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_x1cue7fdwr",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_izg29f5yr9",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 41,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 738
+        },
+        {
+          "line_id": "li_lpxvirkj44",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 488
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 541,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_uo1susi8uq",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2026-10-10",
+      "period_start": "2026-09-10",
+      "period_end": "2026-10-09",
+      "due_date": "2026-10-31",
+      "previous_balance_cents": 8621,
+      "payments_received_cents": 8621,
+      "new_charges_cents": 11340,
+      "total_due_cents": 11340,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_xrntnypxi4",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (30 days)",
+          "quantity": 30,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1350
+        },
+        {
+          "line_id": "li_j4lhm07hyd",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_fplae7y4d0",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 186,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 3348
+        },
+        {
+          "line_id": "li_7s72h03trw",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 642
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 686,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_9dkvxq3oeg",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2026-11-10",
+      "period_start": "2026-10-10",
+      "period_end": "2026-11-09",
+      "due_date": "2026-12-01",
+      "previous_balance_cents": 11340,
+      "payments_received_cents": 11340,
+      "new_charges_cents": 11750,
+      "total_due_cents": 11750,
+      "status": "paid",
+      "is_estimated": false,
+      "line_items": [
+        {
+          "line_id": "li_vgl6sy9h3k",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (31 days)",
+          "quantity": 31,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1395
+        },
+        {
+          "line_id": "li_i5fcil0rpd",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_1ry8b6k5cp",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 205,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 3690
+        },
+        {
+          "line_id": "li_kdfk02v2px",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 665
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 705,
+          "read_type": "actual"
+        }
+      ]
+    },
+    {
+      "bill_id": "bill_wwou3vb68f",
+      "account_id": "acct_8w974uio8r",
+      "statement_date": "2026-12-10",
+      "period_start": "2026-11-10",
+      "period_end": "2026-12-09",
+      "due_date": "2026-12-31",
+      "previous_balance_cents": 11750,
+      "payments_received_cents": 11750,
+      "new_charges_cents": 31870,
+      "total_due_cents": 31870,
+      "status": "open",
+      "is_estimated": true,
+      "line_items": [
+        {
+          "line_id": "li_4jxbvr813q",
+          "premise_id": "prem_be7znxasro",
+          "type": "fixed_charge",
+          "description": "Electric basic charge (30 days)",
+          "quantity": 30,
+          "unit": "day",
+          "rate": 0.45,
+          "amount_cents": 1350
+        },
+        {
+          "line_id": "li_7diq4ehjt6",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – first 500 kWh",
+          "quantity": 500,
+          "unit": "kWh",
+          "rate": 0.12,
+          "amount_cents": 6000
+        },
+        {
+          "line_id": "li_tokpe4ninc",
+          "premise_id": "prem_be7znxasro",
+          "type": "usage",
+          "description": "Electric usage – above 500 kWh",
+          "quantity": 1262,
+          "unit": "kWh",
+          "rate": 0.18,
+          "amount_cents": 22716
+        },
+        {
+          "line_id": "li_wl3grshw9e",
+          "premise_id": null,
+          "type": "tax",
+          "description": "State utility tax (6%)",
+          "quantity": null,
+          "unit": null,
+          "rate": 0.06,
+          "amount_cents": 1804
+        }
+      ],
+      "usage": [
+        {
+          "premise_id": "prem_be7znxasro",
+          "meter_id": "mtr_ye4oqk7ibf",
+          "service_type": "electric",
+          "unit": "kWh",
+          "quantity": 1762,
+          "read_type": "estimated"
+        }
+      ]
+    }
+  ],
+  "payments": [
+    {
+      "payment_id": "pmt_50jzdccifv",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 6926,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2024-07-31T06:23:00Z",
+      "posted_at": "2024-08-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "II4Z82NL"
+    },
+    {
+      "payment_id": "pmt_v0sgzhzr8j",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 8220,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2024-08-31T06:51:00Z",
+      "posted_at": "2024-09-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "ZU3PC0E8"
+    },
+    {
+      "payment_id": "pmt_j5o6bisqn5",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 9823,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2024-10-01T06:23:00Z",
+      "posted_at": "2024-10-02T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "J3DE19YY"
+    },
+    {
+      "payment_id": "pmt_8d25a3w0h4",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 9985,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2024-10-31T06:36:00Z",
+      "posted_at": "2024-11-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "BX5Y7QJV"
+    },
+    {
+      "payment_id": "pmt_aqh7ypyfhw",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 13849,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2024-12-01T06:12:00Z",
+      "posted_at": "2024-12-02T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "IP9G4701"
+    },
+    {
+      "payment_id": "pmt_jkl5dmyqxr",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 14736,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2024-12-31T06:18:00Z",
+      "posted_at": "2025-01-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "L6OMLHJC"
+    },
+    {
+      "payment_id": "pmt_gkkbb3d3ry",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 15566,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2025-01-31T06:02:00Z",
+      "posted_at": "2025-02-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "YVLPAMGH"
+    },
+    {
+      "payment_id": "pmt_rfk01gtv3j",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 13067,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2025-03-03T06:12:00Z",
+      "posted_at": "2025-03-04T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "WDT4XRXO"
+    },
+    {
+      "payment_id": "pmt_1dzfiwpksv",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 11760,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2025-03-31T06:39:00Z",
+      "posted_at": "2025-04-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "GHDYP2VH"
+    },
+    {
+      "payment_id": "pmt_evwcmxyiga",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 12036,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2025-05-01T06:28:00Z",
+      "posted_at": "2025-05-02T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "Y5KAAEZ1"
+    },
+    {
+      "payment_id": "pmt_kct88i90ni",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 9012,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2025-05-31T06:47:00Z",
+      "posted_at": "2025-06-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "GYKV5KVK"
+    },
+    {
+      "payment_id": "pmt_q7u1ug74y2",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 7495,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2025-07-01T06:35:00Z",
+      "posted_at": "2025-07-02T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "7CMJ4A87"
+    },
+    {
+      "payment_id": "pmt_hckwkmi18h",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 7130,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2025-07-31T06:16:00Z",
+      "posted_at": "2025-08-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "B6IB9G4X"
+    },
+    {
+      "payment_id": "pmt_ax0pquzz2t",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 7915,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2025-08-31T06:15:00Z",
+      "posted_at": "2025-09-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "NN4NZWF1"
+    },
+    {
+      "payment_id": "pmt_6662lu01kt",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 9041,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2025-10-01T06:34:00Z",
+      "posted_at": "2025-10-02T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "BCL90QMK"
+    },
+    {
+      "payment_id": "pmt_ck9w9w3nw6",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 9527,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2025-10-31T06:17:00Z",
+      "posted_at": "2025-11-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "YGYOA6A3"
+    },
+    {
+      "payment_id": "pmt_mp9p1dm5t8",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 12265,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2025-12-01T06:54:00Z",
+      "posted_at": "2025-12-02T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "NEL30W9T"
+    },
+    {
+      "payment_id": "pmt_mf530v87qb",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 14564,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2025-12-31T06:36:00Z",
+      "posted_at": "2026-01-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "I5YUVER5"
+    },
+    {
+      "payment_id": "pmt_75expfi3zn",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 15890,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2026-01-31T06:46:00Z",
+      "posted_at": "2026-02-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "AL3Y6N8P"
+    },
+    {
+      "payment_id": "pmt_5jkn0y150k",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 13048,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2026-03-03T06:02:00Z",
+      "posted_at": "2026-03-04T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "XNT0JGH2"
+    },
+    {
+      "payment_id": "pmt_3itxiyjeuh",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 12447,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2026-03-31T06:45:00Z",
+      "posted_at": "2026-04-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "GHUTEBHK"
+    },
+    {
+      "payment_id": "pmt_pnz9o140zs",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 10491,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2026-05-01T06:16:00Z",
+      "posted_at": "2026-05-02T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "SIA5ADRJ"
+    },
+    {
+      "payment_id": "pmt_0ssa45pnsx",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 8974,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2026-05-31T06:58:00Z",
+      "posted_at": "2026-06-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "O58U72PE"
+    },
+    {
+      "payment_id": "pmt_0ejmnu74u5",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 8106,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2026-07-01T06:20:00Z",
+      "posted_at": "2026-07-02T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "ZUIZ3AMC"
+    },
+    {
+      "payment_id": "pmt_o99xqkn1mi",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 7486,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2026-07-31T06:31:00Z",
+      "posted_at": "2026-08-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "JC26YEG1"
+    },
+    {
+      "payment_id": "pmt_j18gmkqak3",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 8468,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2026-08-31T06:36:00Z",
+      "posted_at": "2026-09-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "EROZAHBF"
+    },
+    {
+      "payment_id": "pmt_uzfbw6me1c",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 8621,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2026-10-01T06:33:00Z",
+      "posted_at": "2026-10-02T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "9OY9T1J2"
+    },
+    {
+      "payment_id": "pmt_587s62z0ud",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 11340,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2026-10-31T06:58:00Z",
+      "posted_at": "2026-11-01T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "UJWX029O"
+    },
+    {
+      "payment_id": "pmt_6sgaduq949",
+      "account_id": "acct_8w974uio8r",
+      "amount_cents": 11750,
+      "method": "autopay",
+      "channel": "autopay",
+      "status": "posted",
+      "initiated_at": "2026-12-01T06:02:00Z",
+      "posted_at": "2026-12-02T04:00:00Z",
+      "failure_reason": null,
+      "confirmation_code": "XKJLDTI4"
+    }
+  ],
+  "notices": [
+    {
+      "notice_id": "ntc_f8ar2tfl3c",
+      "account_id": "acct_8w974uio8r",
+      "type": "rate_change",
+      "issued_at": "2026-10-04",
+      "delivery_method": "mail",
+      "scheduled_action_date": "2026-11-03",
+      "amount_required_cents": null,
+      "status": "sent"
+    }
+  ],
+  "notes": [
+    {
+      "note_id": "note_5kx08x64kv",
+      "account_id": "acct_8w974uio8r",
+      "created_at": "2026-04-18T18:40:00Z",
+      "author": "agent:jlee",
+      "category": "general",
+      "body": "Wrong number — caller was looking for the water district. Transferred."
+    },
+    {
+      "note_id": "note_zeaka30guk",
+      "account_id": "acct_8w974uio8r",
+      "created_at": "2025-08-02T11:16:00Z",
+      "author": "agent:jlee",
+      "category": "general",
+      "body": "Streetlight outage reported near premise; referred to city public works."
+    },
+    {
+      "note_id": "note_5aswz8vb4v",
+      "account_id": "acct_8w974uio8r",
+      "created_at": "2026-01-29T09:25:00Z",
+      "author": "agent:mpatel",
+      "category": "billing",
+      "body": "Customer asked about the rate change notice. Explained new tier pricing."
+    },
+    {
+      "note_id": "note_qgz1chibqv",
+      "account_id": "acct_8w974uio8r",
+      "created_at": "2025-09-01T16:51:00Z",
+      "author": "agent:kwong",
+      "category": "service",
+      "body": "Customer reported flickering lights; advised to contact electrician, no outage on our side."
+    },
+    {
+      "note_id": "note_taebgayb3i",
+      "account_id": "acct_8w974uio8r",
+      "created_at": "2026-11-12T09:13:00Z",
+      "author": "agent:srodriguez",
+      "category": "service",
+      "body": "Scheduled routine meter inspection; customer confirmed access."
+    },
+    {
+      "note_id": "note_fsqfcbr10s",
+      "account_id": "acct_8w974uio8r",
+      "created_at": "2026-12-09T14:05:00Z",
+      "author": "fieldops:route-12",
+      "category": "service",
+      "body": "Unable to access meter — gate locked, dog in yard. Read estimated by system. Customer has refused access twice before."
+    }
+  ]
+}
