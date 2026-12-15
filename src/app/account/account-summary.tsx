@@ -29,21 +29,33 @@ export function AccountSummary(props: SummaryProps) {
   const needsEmail = account.paperless_billing && !customer.email;
   const disconnected = account.status === "disconnected";
 
+  let warningTitle = "Your service is at risk of disconnection";
+  if (cutoff) warningTitle = `Service disconnection scheduled for ${dateLabel(cutoff)}`;
+  if (disconnected) warningTitle = "Service disconnected";
+
+  let instruction = "Contact customer support now to avoid losing service.";
+  if (disconnected) {
+    instruction = "Contact customer support about restoring service.";
+  } else if (pending > 0) {
+    instruction = "Contact customer support now to confirm whether your pending payment will prevent disconnection.";
+  } else if (required > 0) {
+    instruction = `Pay ${money(required)} now to avoid losing service.`;
+  }
+
+  let autopayTitle = "AutoPay suspended";
+  if (failed) autopayTitle = "AutoPay failed";
+  else if (needsMethod) autopayTitle = "AutoPay details are missing";
+
+  let balanceLabel = "Outstanding balance";
+  if (balance < 0) balanceLabel = "Account credit";
+  else if (balance === 0) balanceLabel = "Current balance";
+
   return (
     <section aria-labelledby="balance-title" className="space-y-3">
       {(disconnected || atRisk) && (
         <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-900">
-          <h2 className="font-semibold">
-            {disconnected ? "Service disconnected" : cutoff
-              ? `Service disconnection scheduled for ${dateLabel(cutoff)}`
-              : "Your service is at risk of disconnection"}
-          </h2>
-          <p className="mt-1 text-sm">
-            {disconnected ? "Contact customer support about restoring service."
-              : pending > 0 ? "Contact customer support now to confirm whether your pending payment will prevent disconnection."
-              : required > 0 ? `Pay ${money(required)} now to avoid losing service.`
-              : "Contact customer support now to avoid losing service."}
-          </p>
+          <h2 className="font-semibold">{warningTitle}</h2>
+          <p className="mt-1 text-sm">{instruction}</p>
         </div>
       )}
 
@@ -51,7 +63,7 @@ export function AccountSummary(props: SummaryProps) {
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950">
           <div>
             <h2 className="font-semibold">
-              {failed ? "AutoPay failed" : needsMethod ? "AutoPay details are missing" : "AutoPay suspended"}
+              {autopayTitle}
             </h2>
             <p className="mt-1 text-sm">
               {failed && autopay.last_failure_reason?.startsWith("R01") && "Insufficient funds. "}
@@ -74,7 +86,7 @@ export function AccountSummary(props: SummaryProps) {
         <div className="flex flex-wrap items-center justify-between gap-5 p-5 sm:p-7">
           <div>
             <h2 id="balance-title" className="text-sm font-medium text-zinc-600">
-              {balance < 0 ? "Account credit" : balance === 0 ? "Current balance" : "Outstanding balance"}
+              {balanceLabel}
             </h2>
             <p className="mt-1 text-4xl font-semibold tracking-tight tabular-nums sm:text-5xl">
               {money(Math.abs(balance))}
