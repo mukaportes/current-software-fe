@@ -38,10 +38,10 @@ export function BillingHistory({ bills, payments, currentYear, account, onPay }:
     <section id="billing-history" aria-labelledby="history-title" className="space-y-5">
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="history-title" className="text-[21px] font-semibold tracking-tight">
+          <h2 id="history-title" className="text-[21px] text-heading">
             Costs &amp; consumption
           </h2>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <NativeSelect
               aria-label="Service"
               value={service}
@@ -64,7 +64,7 @@ export function BillingHistory({ bills, payments, currentYear, account, onPay }:
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div aria-live="polite">
             <p className="text-sm text-muted-foreground">{title} · {year}</p>
-            <p className="text-[28px] font-bold tracking-tight">{money(total)}</p>
+            <p className="font-display text-[28px] text-heading font-bold tracking-tight">{money(total)}</p>
           </div>
           {service === "all" && (
             <Button variant="outline" onClick={() => setShowPayments(!showPayments)}>
@@ -89,7 +89,7 @@ export function BillingHistory({ bills, payments, currentYear, account, onPay }:
         )}
       </Card>
       <Card className="gap-2 p-0 sm:p-0">
-        <h2 id="statements" tabIndex={-1} className="scroll-mt-4 px-4 pt-5 text-[21px] font-semibold tracking-tight sm:px-6">
+        <h2 id="statements" tabIndex={-1} className="scroll-mt-4 px-4 pt-5 text-[21px] text-heading sm:px-6">
           Statements
         </h2>
         {rows.length ? <BillList rows={rows} account={account} onPay={onPay} /> : (

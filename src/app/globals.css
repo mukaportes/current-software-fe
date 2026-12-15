@@ -1,23 +1,36 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-body {
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  --font-sans: var(--font-hanken), Arial, sans-serif;
+  --font-display: var(--font-schibsted), Arial, sans-serif;
 }
 
 @theme {
-  --color-primary: #006755;
+  --color-background: #f6f8fc;
+  --color-foreground: #233152;
+  --color-heading: #0c1424;
+  --color-muted-foreground: #586a86;
+  --color-border: #e4e9f2;
+  --color-input: #97a2b6;
+  --color-primary: #007585;
   --color-primary-foreground: #fff;
-  --color-foreground: #122f35;
-  --color-muted-foreground: #53686d;
-  --color-border: #dbe4e3;
-  --color-input: #cad8d6;
-  --color-ring: #007561;
-  --color-destructive: #942918;
+  --color-primary-hover: #005a66;
+  --color-primary-soft: #e5f4f6;
+  --color-ring: #005a66;
+  --color-water: #2c6ef1;
+  --color-electric: #b95000;
+  --color-destructive: #ac3010;
+  --radius-panel: 22px;
+  --shadow-panel: 0 1px 2px #0c14240f, 0 1px 3px #0c14240a;
+  --shadow-action: 0 10px 24px -10px rgb(0 149 168 / 70%);
+}
+
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
 }
 
 #view-as {
@@ -25,12 +38,13 @@ body {
 }
 
 .balance {
-  background: #def4ed url("/neighborhood.svg") right bottom / 62% auto no-repeat;
+  background: url("/neighborhood.svg") right bottom / min(62%, 660px) auto no-repeat,
+    linear-gradient(110deg, var(--color-primary-soft) 35%, #b3f6ff);
 }
 
 @media (max-width: 700px) {
   .balance {
-    background-size: 100% auto;
+    background-size: 100% auto, cover;
     padding-bottom: 34%;
   }
 }

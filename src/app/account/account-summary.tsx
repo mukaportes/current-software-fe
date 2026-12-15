@@ -9,10 +9,10 @@ function PreviewAction({ label, detail }: { label: string; detail: string }) {
   return (
     <>
       <Button onClick={() => dialog.current?.showModal()}>{label} <ArrowRight aria-hidden /></Button>
-      <dialog ref={dialog} aria-label={label} className="m-auto w-80 rounded-2xl p-6 backdrop:bg-zinc-900/40">
+      <dialog ref={dialog} aria-label={label} className="m-auto w-80 rounded-2xl p-6 text-foreground backdrop:bg-heading/50">
         <h3 className="text-lg font-semibold">{label}</h3>
         <p className="mt-3">{detail}</p>
-        <p className="my-4 text-sm text-zinc-600">
+        <p className="my-4 text-sm text-muted-foreground">
           This preview is read-only. Payments and account changes are unavailable.
         </p>
         <form method="dialog"><Button>Close</Button></form>
@@ -88,12 +88,12 @@ export function AccountSummary({ account, summary, onPay }: AccountSummaryProps)
         </div>
       )}
 
-      <div className="balance rounded-[20px] p-5 sm:px-8 sm:py-7">
+      <div className="balance rounded-panel p-5 sm:px-8 sm:py-7">
         <div className="min-[701px]:w-[45%]">
           <h2 id="balance-title" className="flex items-center gap-2 text-sm font-semibold">
-            <ReceiptText aria-hidden className="size-5" /> {balanceLabel}
+            <ReceiptText aria-hidden className="size-5 text-primary" /> {balanceLabel}
           </h2>
-          <p className="mt-1 mb-2 text-5xl font-semibold tracking-tighter sm:text-[58px]">
+          <p className="mt-1 mb-2 font-display text-[min(3rem,12vw)] leading-none font-bold tracking-tight text-heading sm:text-[min(3.625rem,6vw)]">
             {money(Math.abs(balance))}
           </p>
           {balance <= 0 && <p>No outstanding bills</p>}
@@ -129,7 +129,7 @@ export function AccountSummary({ account, summary, onPay }: AccountSummaryProps)
         </p>
       )}
       {plan?.status === "active" && (
-        <div className="flex gap-3 rounded-xl bg-[#e9f0f4] p-4 text-sm text-[#214559]">
+        <div className="flex gap-3 rounded-xl bg-primary-soft p-4 text-sm text-primary-hover">
           <Info aria-hidden className="size-5 shrink-0" />
           <div>
             <h3 className="font-semibold">Payment plan active</h3>
@@ -141,13 +141,13 @@ export function AccountSummary({ account, summary, onPay }: AccountSummaryProps)
         </div>
       )}
       {scheduled && (
-        <p className="rounded-xl bg-[#e9f0f4] p-4 text-sm text-[#214559]">
+        <p className="rounded-xl bg-primary-soft p-4 text-sm text-primary-hover">
           <strong>AutoPay scheduled for {dateLabel(scheduled)}.</strong>
           {!overdue && " No manual payment needed."}
         </p>
       )}
       {balance === 0 && !pending && (
-        <p className="flex items-center gap-2 rounded-xl bg-teal-50 p-4 text-sm text-teal-900">
+        <p className="flex items-center gap-2 rounded-xl bg-primary-soft p-4 text-sm text-primary-hover">
           <CircleCheck aria-hidden className="size-5" /> You’re all paid up. No payment is due.
         </p>
       )}

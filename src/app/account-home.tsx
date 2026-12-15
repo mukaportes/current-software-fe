@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { Waves } from "lucide-react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { useTRPC } from "@/trpc/client";
@@ -26,9 +26,9 @@ export function AccountHome() {
   const queries = [account, clock, bills, payments, activity];
   if (queries.some((query) => query.isError)) {
     return (
-      <div role="alert" className="rounded-2xl border border-zinc-200 bg-white p-6">
+      <div role="alert" className="rounded-2xl border border-border bg-white p-6">
         <h1 className="text-xl font-semibold">We couldn’t load your account</h1>
-        <p className="mt-2 text-zinc-600">Your balance and billing details are unavailable.</p>
+        <p className="mt-2 text-muted-foreground">Your balance and billing details are unavailable.</p>
         <Button
           className="mt-4"
           onClick={() => queries.forEach((query) => { if (query.isError) void query.refetch(); })}
@@ -57,8 +57,9 @@ export function AccountHome() {
     <>
       <header className="border-b border-border bg-white">
         <div className={`${container} flex min-h-[74px] flex-wrap items-center justify-between gap-2 py-3`}>
-          <div className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-            <Waves aria-hidden className="size-8 text-primary" /> Current
+          <div className="flex items-center gap-2.5 font-display text-[1.1875rem] font-bold tracking-[-0.02em] text-heading">
+            <Image src="/current-mark.png" alt="" width={30} height={30} unoptimized />
+            Current Software
           </div>
           <div className="flex items-center gap-3">
             <div>
@@ -67,15 +68,15 @@ export function AccountHome() {
                 Account ••{account_number.slice(-4)} · {premises.length} {premises.length === 1 ? "property" : "properties"}
               </p>
             </div>
-            <span aria-hidden className="hidden size-10 place-items-center rounded-full bg-teal-50 font-semibold text-primary sm:grid">
+            <span aria-hidden className="hidden size-10 place-items-center rounded-full bg-primary-soft font-semibold text-primary sm:grid">
               {customer.first_name[0]}{customer.last_name[0]}
             </span>
           </div>
         </div>
       </header>
-      <div className={`${container} space-y-5 pt-6 pb-16 sm:space-y-6 sm:pt-8`}>
+      <div className={`${container} space-y-5 wrap-anywhere pt-6 pb-16 sm:space-y-6 sm:pt-8`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Hi, {customer.first_name}</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight text-heading sm:text-4xl">Hi, {customer.first_name}</h1>
           <p className="text-sm text-muted-foreground">As of {dateLabel(today)}</p>
         </div>
         <AccountSummary account={account.data} summary={summary} onPay={onPay} />
