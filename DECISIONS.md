@@ -2,6 +2,13 @@
 
 Use Node 22+, run `pnpm install` and `pnpm dev`, then open http://localhost:3000 and select a customer in the DEV bar. Payment and payment-method buttons open read-only previews.
 
+## Design study and build journal
+
+Open either file in `docs/` directly in a browser without starting the app.
+
+- [account.html](docs/account.html) lets you try five interactive account layouts and compare their design trade-offs.
+- [journey.html](docs/journey.html) traces how I built the page, including the original prompts, parallel design and frontend work, skills I used, and open product decisions.
+
 ## What needs attention?
 
 The first screen answers how much is due and whether the customer needs to act. Garrick has three unpaid statements that carry balances forward. Adding them would overstate his debt. The summary splits the account balance into past due and upcoming amounts. It uses the notice for the disconnection date and required payment. The oldest bill is only 50 days late, so a 60-day threshold alone would miss the warning.
