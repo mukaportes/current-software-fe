@@ -1,10 +1,11 @@
+import { Button } from "@/components/ui/button";
 import type { Account } from "@/server/domain/account";
 import type { Bill } from "@/server/domain/bill";
 import type { Row } from "./billing-utils";
 import { dateLabel, money } from "./formatters";
 
 const statuses = {
-  open: ["Open", "bg-sky-50 text-sky-800"],
+  open: ["Unpaid", "bg-amber-50 text-amber-900"],
   paid: ["Paid", "bg-teal-50 text-teal-800"],
   overdue: ["Overdue", "bg-red-50 text-red-800"],
   partially_paid: ["Partially paid", "bg-amber-50 text-amber-900"],
@@ -45,10 +46,18 @@ function StatementDetails({ bill, account }: { bill: Bill; account: Account }) {
 
 const columns = "items-center gap-2 px-4 py-4 sm:px-6 md:grid-cols-[1fr_1fr_1fr_1fr_1fr_1rem]";
 
-export function BillList({ rows, account }: { rows: Row[]; account: Account }) {
+type BillListProps = {
+  rows: Row[];
+  account: Account;
+  onPay?: () => void;
+};
+
+export function BillList({ rows, account, onPay }: BillListProps) {
+  const hasActions = onPay && rows.some(({ bill }) => bill.status !== "paid");
+  const layout = hasActions ? columns + " md:pr-28" : columns;
   return (
-    <div className="divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 bg-white">
-      <div aria-hidden="true" className={`hidden text-xs font-medium text-zinc-600 md:grid ${columns}`}>
+    <div className="divide-y divide-border overflow-hidden rounded-b-[20px]">
+      <div aria-hidden="true" className={`hidden text-xs font-medium text-zinc-600 md:grid ${layout}`}>
         <span>Statement</span>
         <span>Due date</span>
         <span>Usage</span>
@@ -58,27 +67,39 @@ export function BillList({ rows, account }: { rows: Row[]; account: Account }) {
       {rows.map(({ bill, cents, electric, water, estimated }) => {
         const [status, color] = statuses[bill.status];
         return (
-          <details key={bill.bill_id} className="group text-sm tabular-nums">
-            <summary className={`grid cursor-pointer list-none grid-cols-[1fr_auto_1rem] hover:bg-zinc-50 focus-visible:outline-offset-[-3px] [&::-webkit-details-marker]:hidden ${columns}`}>
-              <span className="font-medium"><span className="sr-only">Statement </span>{dateLabel(bill.statement_date)}</span>
-              <span className="max-md:col-start-1 max-md:row-start-2 text-zinc-600">
-                <span className="md:sr-only">Due </span>{dateLabel(bill.due_date)}
-              </span>
-              <span className="text-zinc-600 max-md:col-span-2 max-md:row-start-3">
-                {electric !== null && <span className="block"><span className="sr-only">Electricity </span>{electric.toLocaleString("en-US")} kWh</span>}
-                {water !== null && <span className="block"><span className="sr-only">Water </span>{water.toLocaleString("en-US")} gal</span>}
-                {estimated && <span className="text-xs text-amber-800">Estimated</span>}
-              </span>
-              <span className="text-right font-medium">
-                <span className="sr-only">New charges </span>{money(cents)}
-              </span>
-              <span className={`justify-self-end rounded-full px-2 py-1 text-xs font-medium max-md:col-start-2 max-md:row-start-2 md:justify-self-center ${color}`}>{status}</span>
-              <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 text-zinc-500 group-open:rotate-180">
-                <path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="1.5" fill="none" />
-              </svg>
-            </summary>
-            <StatementDetails account={account} bill={bill} />
-          </details>
+          <div key={bill.bill_id} className="relative">
+            <details className="group text-sm tabular-nums">
+              <summary className={`grid cursor-pointer list-none grid-cols-[1fr_auto_1rem] hover:bg-zinc-50 focus-visible:outline-offset-[-3px] [&::-webkit-details-marker]:hidden ${layout}`}>
+                <span className="font-medium"><span className="sr-only">Statement </span>{dateLabel(bill.statement_date)}</span>
+                <span className="max-md:col-start-1 max-md:row-start-2 text-zinc-600">
+                  <span className="md:sr-only">Due </span>{dateLabel(bill.due_date)}
+                </span>
+                <span className="text-zinc-600 max-md:col-span-2 max-md:row-start-3">
+                  {electric !== null && <span className="block"><span className="sr-only">Electricity </span>{electric.toLocaleString("en-US")} kWh</span>}
+                  {water !== null && <span className="block"><span className="sr-only">Water </span>{water.toLocaleString("en-US")} gal</span>}
+                  {estimated && <span className="text-xs text-amber-800">Estimated</span>}
+                </span>
+                <span className="text-right font-medium">
+                  <span className="sr-only">New charges </span>{money(cents)}
+                </span>
+                <span className={`justify-self-end rounded-full px-2 py-1 text-xs font-medium max-md:col-start-2 max-md:row-start-2 md:justify-self-center ${color}`}>{status}</span>
+                <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 text-zinc-500 group-open:rotate-180">
+                  <path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="1.5" fill="none" />
+                </svg>
+              </summary>
+              <StatementDetails account={account} bill={bill} />
+            </details>
+            {onPay && bill.status !== "paid" && (
+              <Button
+                className="mx-4 mb-3 md:absolute md:top-2.5 md:right-6 md:m-0"
+                aria-label={`Pay account balance for statement dated ${dateLabel(bill.statement_date)}`}
+                aria-haspopup="dialog"
+                onClick={onPay}
+              >
+                Pay
+              </Button>
+            )}
+          </div>
         );
       })}
     </div>

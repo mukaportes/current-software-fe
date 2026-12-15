@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Current • Account design study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;--ink:#122f35;--accent:#006755;--bar:#008675;--bg:#f5f8f7;--rule:#dbe4e3;--muted:#53686d;color:var(--ink);background:var(--bg)}
+button,select{font:inherit;font-weight:600;color:inherit;background:white;border:1px solid var(--rule);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;transition:background .15s,box-shadow .15s}
+button:hover,select:hover{box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid #ec8515;outline-offset:2px}
+button:active{transform:translateY(1px)}
+.flex,.between,.brand,.tag,.key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+nav{background:#161c28;color:white;padding:8px 3%;font-size:13px}
+nav button,nav select{background:transparent;border-color:#485361;min-height:44px}
+nav button{border-color:transparent;color:#ced5e2;padding:0 11px}
+nav [aria-pressed=true]{background:white;color:#172238}
+nav select{max-width:220px}option{background:white;color:#14202a}
+nav .flex{gap:4px}
+.wrap{width:min(1160px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--rule)}
+header .wrap{min-height:74px;padding:12px 0}
+.brand{font-size:25px;letter-spacing:-1.3px;font-weight:750;gap:7px}
+.brand svg{width:34px;height:34px;color:var(--accent)}
+svg{vertical-align:middle}
+.avatar{background:#dceeed;color:#18463c;border-radius:50%;display:grid;place-items:center;width:40px;height:40px;font-weight:650}
+small,.sub{display:block;font-size:13px;color:var(--muted);font-weight:450;letter-spacing:0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.045em;line-height:1.2}
+h2{font-size:21px;letter-spacing:-.035em}
+h3{font-size:16px}
+main{padding:30px 0 64px}
+.hero,.panel,.rail,.tile,.statement{background:white;border-radius:20px;border:1px solid var(--rule);min-width:0}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#def4ed;border:0;margin-top:22px;padding:28px 34px}
+.art{position:absolute;right:0;bottom:0;width:62%;z-index:-1}
+.hero .summary{max-width:48%}
+.money{font-size:clamp(40px,5vw,58px);letter-spacing:-.055em;font-weight:650;line-height:1.2;margin:4px 0 8px}
+.primary{background:var(--accent);color:white;border:none;padding:0 20px;margin-top:18px}
+.primary svg{margin-left:15px}
+.tag{font-size:13px;font-weight:650;gap:6px}
+.note{padding:14px 18px;background:#e9f0f4;color:#214559;border-radius:12px;margin-top:12px;display:flex;align-items:flex-start;gap:10px;font-size:14px}
+.note svg{flex:none;margin-top:2px}
+.danger{background:#ffebe6;color:#942918;border:1px solid #ffc4b5}
+.warn{background:#fff1d1;color:#74410c}
+.filters{margin:30px 0 16px}
+.filters h2{font-size:24px}
+.toggle{display:flex;gap:3px;background:#e5ebed;padding:3px;border-radius:12px}
+.toggle button{border:none;background:none;font-size:14px;color:#44535c}
+.toggle [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #1a354620}
+.filters select{font-size:14px}
+.panel{padding:23px}
+.overview{margin:24px 0 20px}
+.overview .filters{margin:0 0 16px}
+.overview .plot{height:clamp(160px,18vw,240px);margin-top:20px;margin-bottom:34px;background-size:100% 25%}
+.overview .col{background:transparent;border:none;border-radius:4px;padding:0;min-width:0}
+.overview .col i{max-width:56px}
+.overview .col:hover{box-shadow:none}
+.overview .col.active{background:#81969618}
+.overview .active i{filter:brightness(.75)}
+.overview .total{font-size:28px;letter-spacing:-.04em}
+.overview .switch{color:var(--accent);font-size:14px;padding:0 10px}
+.tip{pointer-events:none;position:absolute;top:6px;width:190px;left:clamp(0px,calc(var(--x) - 95px),100% - 190px);background:#102f35;color:white;border-radius:12px;padding:12px 14px;font-size:13px;box-shadow:0 4px 15px #102f3530}
+.tip .between{margin-top:4px;gap:4px}
+.tip b{color:#a8f0df}
+.key{gap:7px;font-size:14px;font-weight:600}
+.dot{width:11px;height:11px;border-radius:3px;background:var(--c)}
+.chart{margin:20px 0}
+.plot{position:relative;height:110px;margin:12px 0 0 48px;background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/100% 50%;border-bottom:1px solid var(--rule)}
+.axis{position:absolute;right:calc(100% + 7px);font-size:12px;color:var(--muted);transform:translateY(-50%)}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);height:100%}
+.col{display:flex;align-items:end;justify-content:center;position:relative}
+.col i{background:var(--c);width:56%;border-radius:5px 5px 0 0}
+.col span{position:absolute;top:calc(100% + 4px);font-size:12px;color:var(--muted)}
+.col:hover{background:#81969620}
+.chart{padding-bottom:17px}
+.line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.row{border:none;border-top:1px solid var(--rule);border-radius:0;width:100%;padding:13px 3px;text-align:left;display:flex;align-items:center;gap:12px;background:transparent;font-size:14px}
+.row:hover,.tile:hover{background:#f2f7f8;box-shadow:none}
+.right{margin-left:auto;text-align:right}
+.status{font-size:12px;color:#15674d;background:#e5f6ea;padding:3px 8px;border-radius:6px;display:inline-block}
+.open{background:#fff1d2;color:#794600}.overdue{background:#ffe6df;color:#932619}
+.list h2{margin-bottom:14px}
+.row svg{flex:none}
+dialog{width:min(590px,94%);max-height:88dvh;border:0;border-radius:18px;padding:26px;color:var(--ink)}
+dialog::backdrop{background:#09152699}
+dialog p,dialog h3{margin-top:16px}
+dialog .between{padding:10px 0;border-bottom:1px solid var(--rule)}
+a{color:var(--accent)}
+.v1{--accent:#2947bc;--bar:#354ecd;--bg:#fff;--ink:#162342}
+.split{display:grid;grid-template-columns:310px minmax(0,1fr);gap:36px;align-items:start}
+.rail{background:#162342;color:white;padding:26px;position:sticky;top:20px}
+.rail .money{font-size:44px}.rail small{color:#c9d4eb}
+.rail .primary{background:#cfed84;color:#172341;width:100%}
+.rail h1{font-size:25px;border-bottom:1px solid #ffffff40;padding-bottom:24px;margin-bottom:26px}
+.split .filters{margin-top:0}
+.ledger{display:grid;grid-template-columns:1fr repeat(var(--n),minmax(0,1fr));gap:12px}
+.track{display:block;height:7px;background:#edf0f4;border-radius:4px;margin-top:6px}
+.track i{display:block;height:100%;border-radius:inherit;background:var(--c)}
+.v2{--accent:#723424;--bg:#faf5ec;--bar:#b54a2a;--ink:#3d271e;--rule:#ded5c6}
+.v2 h1,.v2 h2,.v2 .money{font-family:Georgia,serif;font-weight:500}
+.v2 h1{font-size:38px}
+.ticket{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-block:2px solid;margin-top:20px;padding:22px 0;align-items:center}
+.ticket .note{margin:0;background:white}
+.calendar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{padding:16px;text-align:left;border-radius:6px}
+.tile strong{font-size:23px;letter-spacing:-.04em}
+.tile .track{height:10px}
+.tile small{margin-top:8px}
+.v3{--accent:#43358e;--bar:#614ec2;--bg:#f5f5fc;--ink:#252043}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:20px}
+.lanes h2{display:flex;align-items:center;gap:10px}
+.lanes .panel{border-top:5px solid var(--c)}
+.band{background:var(--accent);color:white;padding:24px;border-radius:16px;margin-top:18px}
+.band .money{font-size:38px}.band .primary{background:white;color:var(--accent);margin:0}
+.band small{color:#e4dffd}
+.v4{--accent:#134e45;--bg:#fff;--bar:#117461}
+.story{max-width:800px;margin:auto}
+.story h1{text-align:center}
+.statement{padding:24px;margin-top:18px;border-radius:0;border:2px solid var(--ink);box-shadow:5px 5px #d8ebe3}
+.story .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:18px}
+.story .chart{margin:8px 0 18px}
+.timeline{border-left:2px solid var(--rule);margin-left:8px;padding-left:24px}
+.timeline .row{position:relative;padding-block:18px}
+.timeline .row:before{content:'';position:absolute;left:-32px;width:12px;height:12px;background:white;border:2px solid var(--accent);border-radius:50%}
+details{padding:14px 0}summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:10px}
+@media(max-width:950px){
+.split{grid-template-columns:1fr}.rail{position:static}.calendar{grid-template-columns:repeat(3,1fr)}
+.art{width:67%;right:-8%}.hero .summary{max-width:52%}
+}
+@media(max-width:700px){
+nav{justify-content:center!important}nav .flex{width:100%;justify-content:space-between}nav button{padding:0 7px}
+nav select{max-width:50vw;padding:0 6px}nav button{min-width:44px}nav .flex:last-child{display:grid;grid-template-columns:auto minmax(0,1fr) auto}nav .flex:last-child button{font-size:12px}
+.ledger .key{font-size:12px;gap:0}.ledger .dot{display:none}.ledger .status{padding:2px 4px}
+.rail .note{margin-bottom:14px}nav .names{display:none}
+header .wrap{min-height:60px}.brand{font-size:21px}.avatar{display:none}
+main{padding:20px 0}.hero,.panel,.rail,.statement{padding:17px}
+.hero .summary{max-width:none}.hero{padding-bottom:33%;margin-top:14px}.art{width:100%;right:0}
+.filters{margin-top:22px}.filters .flex{gap:6px}.toggle button,.filters select{padding:0 8px;font-size:13px}
+.calendar{grid-template-columns:repeat(2,1fr);gap:8px}.tile{padding:10px}.tile strong{font-size:19px}
+.ticket{grid-template-columns:1fr}.ledger{font-size:12px;gap:5px}.ledger small{font-size:12px}
+.col span{font-size:0}.col span:first-letter{font-size:12px}.plot{margin-left:40px}
+.row{gap:7px}.row small{font-size:12px}.row svg{display:none}.timeline{padding-left:12px}.timeline .row:before{left:-20px}
+.note{padding:12px}.band{padding:16px}.story h1{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<nav class="between" aria-label="Design preview"></nav>
+<header></header>
+<main class="wrap" id="account"></main>
+<dialog aria-labelledby="title"></dialog>
+<script>
+const accounts =
+[{"name":"Victor Manuel Carrasquillo de Carrero","id":"4956","sites":2,"balance":34291,"late":0,"auto":null,"b":[["2024-07-03","2024-07-24","paid",16500,0,648,10476,6656,5090],["2024-08-03","2024-08-24","paid",17979,0,772,12054,6419,4907],["2024-09-03","2024-09-24","paid",18763,0,834,12798,6414,4903],["2024-10-03","2024-10-24","paid",20981,0,1013,15516,5628,4277],["2024-11-03","2024-11-24","paid",22159,1,1124,17250,4541,3655],["2024-12-03","2024-12-24","paid",23371,0,1245,19110,3397,2938],["2025-01-03","2025-01-24","paid",25509,0,1341,20928,3679,3137],["2025-02-03","2025-02-24","paid",24576,0,1293,20064,3652,3121],["2025-03-03","2025-03-24","paid",19400,0,1026,15300,3604,3002],["2025-04-03","2025-04-24","paid",20905,0,1023,15756,5060,3966],["2025-05-03","2025-05-24","paid",19294,0,875,13266,6484,4936],["2025-06-03","2025-06-24","paid",17665,0,736,11622,6570,5043],["2025-07-03","2025-07-24","paid",17299,0,645,10440,7533,5880],["2025-08-03","2025-08-24","paid",17794,0,758,11886,6412,4901],["2025-09-03","2025-09-24","paid",19690,0,882,13482,6626,5093],["2025-10-03","2025-10-24","paid",19664,0,960,14334,5529,4217],["2025-11-03","2025-11-24","paid",22719,0,1161,17688,4692,3745],["2025-12-03","2025-12-24","paid",24886,1,1317,20406,3619,3071],["2026-01-03","2026-01-24","paid",22764,0,1192,18246,3831,3229],["2026-02-03","2026-02-24","paid",24202,0,1279,19812,3484,3020],["2026-03-03","2026-03-24","paid",20003,0,1052,15732,3831,3139],["2026-04-03","2026-04-24","paid",21177,0,1045,15768,5467,4210],["2026-05-03","2026-05-24","paid",18432,0,810,12420,6521,4969],["2026-06-03","2026-06-24","paid",18810,0,799,12378,6930,5367],["2026-07-03","2026-07-24","paid",17258,0,663,10656,7250,5625],["2026-08-03","2026-08-24","paid",18102,0,749,11778,6855,5299],["2026-09-03","2026-09-24","paid",18878,0,876,13356,5872,4453],["2026-10-03","2026-10-24","paid",29963,0,974,14886,5078,3947],["2026-11-03","2026-11-24","paid",32914,0,1178,18282,4008,3335],["2026-12-03","2026-12-24","open",34291,0,1286,19848,3614,3068]],"p":[["2024-07",16500],["2024-08",17979],["2024-09",18763],["2024-10",20981],["2024-11",22159],["2024-12",23371],["2025-01",25509],["2025-02",24576],["2025-03",19400],["2025-04",20905],["2025-05",19294],["2025-06",17665],["2025-07",17299],["2025-08",17794],["2025-09",19690],["2025-10",19664],["2025-11",22719],["2025-12",24886],["2026-01",22764],["2026-02",24202],["2026-03",20003],["2026-04",21177],["2026-05",18432],["2026-06",18810],["2026-07",17258],["2026-08",18102],["2026-09",18878],["2026-10",29963],["2026-11",32914]]},{"name":"Garrick Wiegand","id":"9850","sites":1,"balance":42493,"late":24654,"auto":null,"b":[["2024-07-05","2024-07-26","paid",7810,0,501,7368,0,0],["2024-08-05","2024-08-26","paid",8984,0,560,8475,0,0],["2024-09-05","2024-09-26","paid",10186,0,623,9609,0,0],["2024-10-05","2024-10-26","paid",12618,0,753,11904,0,0],["2024-11-05","2024-11-26","paid",15585,0,906,14703,0,0],["2024-12-05","2024-12-26","paid",16148,0,938,15234,0,0],["2025-01-05","2025-01-26","paid",19611,0,1117,18501,0,0],["2025-02-05","2025-02-26","paid",17112,0,986,16143,0,0],["2025-03-05","2025-03-26","paid",13439,0,801,12678,0,0],["2025-04-05","2025-04-26","paid",13811,0,813,13029,0,0],["2025-05-05","2025-05-26","paid",9985,0,615,9420,0,0],["2025-06-05","2025-06-26","paid",10376,0,633,9789,0,0],["2025-07-05","2025-07-26","paid",7791,0,500,7350,0,0],["2025-08-05","2025-08-26","paid",10796,0,655,10185,0,0],["2025-09-05","2025-09-26","paid",12074,0,722,11391,0,0],["2025-10-05","2025-10-26","paid",12237,0,733,11544,0,0],["2025-11-05","2025-11-26","paid",14231,0,835,13425,0,0],["2025-12-05","2025-12-26","paid",18190,0,1045,17160,0,0],["2026-01-05","2026-01-26","paid",19115,0,1091,18033,0,0],["2026-02-05","2026-02-26","paid",18562,0,1062,17511,0,0],["2026-03-05","2026-03-26","paid",15003,0,883,14154,0,0],["2026-04-05","2026-04-26","paid",12361,0,737,11661,0,0],["2026-05-05","2026-05-26","paid",10539,0,644,9942,0,0],["2026-06-05","2026-06-26","paid",8812,0,551,8313,0,0],["2026-07-05","2026-07-26","paid",9432,0,586,8898,0,0],["2026-08-05","2026-08-26","paid",9957,0,611,9393,0,0],["2026-09-05","2026-09-26","paid",10930,0,662,10311,0,0],["2026-10-05","2026-10-26","overdue",11836,0,712,11166,0,0],["2026-11-05","2026-11-26","overdue",16818,0,892,14451,0,0],["2026-12-05","2026-12-26","open",17839,0,948,15414,0,0]],"p":[["2024-07",7810],["2024-08",8984],["2024-09",10186],["2024-10",12618],["2024-11",15585],["2024-12",16148],["2025-01",19611],["2025-02",17112],["2025-03",13439],["2025-04",13811],["2025-05",9985],["2025-06",10376],["2025-07",7791],["2025-08",10796],["2025-09",12074],["2025-10",12237],["2025-11",14231],["2025-12",18190],["2026-01",19115],["2026-02",18562],["2026-03",15003],["2026-04",12361],["2026-05",10539],["2026-06",8812],["2026-07",9432],["2026-08",9957],["2026-09",10930],["2026-10",4000]]},{"name":"Liliane Adams","id":"5145","sites":1,"balance":29532,"late":13754,"auto":null,"b":[["2024-07-07","2024-07-28","paid",7486,0,476,7062,0,0],["2024-08-07","2024-08-28","paid",7254,0,454,6843,0,0],["2024-09-07","2024-09-28","paid",9651,0,595,9105,0,0],["2024-10-07","2024-10-28","paid",9813,0,606,9258,0,0],["2024-11-07","2024-11-28","paid",12036,0,720,11355,0,0],["2024-12-07","2024-12-28","paid",12675,0,756,11958,0,0],["2025-01-07","2025-01-28","paid",14326,0,840,13515,0,0],["2025-02-07","2025-02-28","paid",12628,0,751,11913,0,0],["2025-03-07","2025-03-28","paid",10996,0,673,10374,0,0],["2025-04-07","2025-04-28","paid",10624,0,646,10023,0,0],["2025-05-07","2025-05-28","paid",8840,0,555,8340,0,0],["2025-06-07","2025-06-28","paid",7953,0,506,7503,0,0],["2025-07-07","2025-07-28","paid",6888,0,429,6498,0,0],["2025-08-07","2025-08-28","paid",7266,0,455,6855,0,0],["2025-09-07","2025-09-28","paid",8182,0,518,7719,0,0],["2025-10-07","2025-10-28","paid",9356,0,582,8826,0,0],["2025-11-07","2025-11-28","paid",11120,0,672,10491,0,0],["2025-12-07","2025-12-28","paid",12675,0,756,11958,0,0],["2026-01-07","2026-01-28","paid",13467,0,795,12705,0,0],["2026-02-07","2026-02-28","paid",15127,0,882,14271,0,0],["2026-03-07","2026-03-28","paid",10996,0,673,10374,0,0],["2026-04-07","2026-04-28","paid",10147,0,621,9573,0,0],["2026-05-07","2026-05-28","paid",8459,0,535,7980,0,0],["2026-06-07","2026-06-28","paid",7076,0,440,6675,0,0],["2026-07-07","2026-07-28","paid",6888,0,429,6498,0,0],["2026-08-07","2026-08-28","paid",7661,0,486,7227,0,0],["2026-09-07","2026-09-28","paid",8659,0,543,8169,0,0],["2026-10-07","2026-10-28","paid",9852,0,608,9294,0,0],["2026-11-07","2026-11-28","overdue",13754,0,810,12975,0,0],["2026-12-07","2026-12-28","open",15778,0,840,13470,0,0]],"p":[["2024-07",7486],["2024-08",7254],["2024-09",9651],["2024-10",9813],["2024-11",12036],["2024-12",12675],["2025-01",14326],["2025-03",12628],["2025-03",10996],["2025-04",10624],["2025-05",8840],["2025-06",7953],["2025-07",6888],["2025-08",7266],["2025-09",8182],["2025-10",9356],["2025-11",11120],["2025-12",12675],["2026-01",13467],["2026-03",15127],["2026-03",10996],["2026-04",10147],["2026-05",8459],["2026-06",7076],["2026-07",6888],["2026-08",7661],["2026-09",8659],["2026-10",9852]]},{"name":"Dariana Mohr","id":"2720","sites":1,"balance":21510,"late":0,"auto":null,"b":[["2024-07-05","2024-07-26","paid",13439,0,796,12678,0,0],["2024-08-05","2024-08-26","paid",13391,0,791,12633,0,0],["2024-09-05","2024-09-26","paid",16997,0,980,16035,0,0],["2024-10-05","2024-10-26","paid",16835,0,974,15882,0,0],["2024-11-05","2024-11-26","paid",21500,0,1216,20283,0,0],["2024-12-05","2024-12-26","paid",24829,1,1393,23424,0,0],["2025-01-05","2025-01-26","paid",27090,0,1509,25557,0,0],["2025-02-05","2025-02-26","paid",23847,0,1339,22497,0,0],["2025-03-05","2025-03-26","paid",18800,0,1082,17736,0,0],["2025-04-05","2025-04-26","paid",17627,0,1013,16629,0,0],["2025-05-05","2025-05-26","paid",16797,0,972,15846,0,0],["2025-06-05","2025-06-26","paid",14757,0,784,12507,0,0],["2025-07-05","2025-07-26","paid",13114,0,779,12372,0,0],["2025-08-05","2025-08-26","paid",15127,0,882,14271,0,0],["2025-09-05","2025-09-26","paid",17989,1,1032,16971,0,0],["2025-10-05","2025-10-26","paid",16720,0,968,15774,0,0],["2025-11-05","2025-11-26","paid",22580,0,1194,19887,0,0],["2025-12-05","2025-12-26","paid",24097,0,1276,21318,0,0],["2026-01-05","2026-01-26","paid",28457,0,1502,25431,0,0],["2026-02-05","2026-02-26","paid",23465,0,1319,22137,0,0],["2026-03-05","2026-03-26","paid",21910,0,1245,20670,0,0],["2026-04-05","2026-04-26","paid",20138,0,1066,17583,0,0],["2026-05-05","2026-05-26","paid",16320,0,947,15396,0,0],["2026-06-05","2026-06-26","paid",12456,0,742,11751,0,0],["2026-07-05","2026-07-26","paid",13172,0,782,12426,0,0],["2026-08-05","2026-08-26","paid",13944,0,820,13155,0,0],["2026-09-05","2026-09-26","paid",17722,0,1018,16719,0,0],["2026-10-05","2026-10-26","paid",20307,0,1156,19158,0,0],["2026-11-05","2026-11-26","paid",20145,0,1145,19005,0,0],["2026-12-05","2026-12-26","open",21510,0,1219,20292,0,0]],"p":[["2024-07",13439],["2024-08",13391],["2024-09",16997],["2024-10",16835],["2024-11",21500],["2024-12",24829],["2025-01",27090],["2025-02",23847],["2025-03",18800],["2025-04",17627],["2025-06",16797],["2025-06",14757],["2025-07",13114],["2025-08",15127],["2025-09",17989],["2025-11",16720],["2025-11",22580],["2025-12",24097],["2026-01",28457],["2026-02",23465],["2026-04",21910],["2026-04",20138],["2026-05",16320],["2026-06",12456],["2026-07",13172],["2026-08",13944],["2026-09",17722],["2026-10",20307],["2026-11",20145]]},{"name":"Quinton Schmitt","id":"3787","sites":1,"balance":31870,"late":0,"auto":"2026-12-31","b":[["2024-07-10","2024-07-31","paid",6926,0,432,6534,0,0],["2024-08-10","2024-08-31","paid",8220,0,520,7755,0,0],["2024-09-10","2024-10-01","paid",9823,0,604,9267,0,0],["2024-10-10","2024-10-31","paid",9985,0,615,9420,0,0],["2024-11-10","2024-12-01","paid",13849,0,815,13065,0,0],["2024-12-10","2024-12-31","paid",14736,0,864,13902,0,0],["2025-01-10","2025-01-31","paid",15566,0,905,14685,0,0],["2025-02-10","2025-03-03","paid",13067,0,774,12327,0,0],["2025-03-10","2025-03-31","paid",11760,0,713,11094,0,0],["2025-04-10","2025-05-01","paid",12036,0,720,11355,0,0],["2025-05-10","2025-05-31","paid",9012,0,564,8502,0,0],["2025-06-10","2025-07-01","paid",7495,0,473,7071,0,0],["2025-07-10","2025-07-31","paid",7130,0,448,6726,0,0],["2025-08-10","2025-08-31","paid",7915,0,504,7467,0,0],["2025-09-10","2025-10-01","paid",9041,0,563,8529,0,0],["2025-10-10","2025-10-31","paid",9527,0,591,8988,0,0],["2025-11-10","2025-12-01","paid",12265,0,732,11571,0,0],["2025-12-10","2025-12-31","paid",14564,0,855,13740,0,0],["2026-01-10","2026-01-31","paid",15890,0,922,14991,0,0],["2026-02-10","2026-03-03","paid",13048,0,773,12309,0,0],["2026-03-10","2026-03-31","paid",12447,0,749,11742,0,0],["2026-04-10","2026-05-01","paid",10491,0,639,9897,0,0],["2026-05-10","2026-05-31","paid",8974,0,562,8466,0,0],["2026-06-10","2026-07-01","paid",8106,0,514,7647,0,0],["2026-07-10","2026-07-31","paid",7486,0,476,7062,0,0],["2026-08-10","2026-08-31","paid",8468,0,533,7989,0,0],["2026-09-10","2026-10-01","paid",8621,0,541,8133,0,0],["2026-10-10","2026-10-31","paid",11340,0,686,10698,0,0],["2026-11-10","2026-12-01","paid",11750,0,705,11085,0,0],["2026-12-10","2026-12-31","open",31870,1,1762,30066,0,0]],"p":[["2024-08",6926],["2024-09",8220],["2024-10",9823],["2024-11",9985],["2024-12",13849],["2025-01",14736],["2025-02",15566],["2025-03",13067],["2025-04",11760],["2025-05",12036],["2025-06",9012],["2025-07",7495],["2025-08",7130],["2025-09",7915],["2025-10",9041],["2025-11",9527],["2025-12",12265],["2026-01",14564],["2026-02",15890],["2026-03",13048],["2026-04",12447],["2026-05",10491],["2026-06",8974],["2026-07",8106],["2026-08",7486],["2026-09",8468],["2026-10",8621],["2026-11",11340],["2026-12",11750]]},{"name":"Bella Berge","id":"6630","sites":2,"balance":0,"late":0,"auto":null,"b":[["2024-06-27","2024-07-18","paid",12943,0,785,12210,0,0],["2024-07-27","2024-08-17","paid",11766,0,700,11100,0,0],["2024-08-27","2024-09-17","paid",13401,0,821,12642,0,0],["2024-09-27","2024-10-18","paid",14221,0,882,13416,0,0],["2024-10-27","2024-11-17","paid",15760,0,986,14868,0,0],["2024-11-27","2024-12-18","paid",19169,1,1183,18084,0,0],["2024-12-27","2025-01-17","paid",21821,0,1327,20586,0,0],["2025-01-27","2025-02-17","paid",22890,0,1378,21594,0,0],["2025-02-27","2025-03-20","paid",22374,0,1351,21108,0,0],["2025-03-27","2025-04-17","paid",20039,0,1148,17490,0,0],["2025-04-27","2025-05-18","paid",17853,1,1093,16842,0,0],["2025-05-27","2025-06-17","paid",13585,0,843,12816,0,0],["2025-06-27","2025-07-18","paid",12854,0,778,12126,0,0],["2025-07-27","2025-08-17","paid",11741,1,698,11076,0,0],["2025-08-27","2025-09-17","paid",14392,0,781,12162,0,0],["2025-09-27","2025-10-18","paid",13642,0,840,12870,0,0],["2025-10-27","2025-11-17","paid",16053,0,1005,15144,0,0],["2025-11-27","2025-12-18","paid",22520,0,1280,19830,0,0],["2025-12-27","2026-01-17","paid",20314,0,1248,19164,0,0],["2026-01-27","2026-02-17","paid",26164,1,1471,23268,0,0],["2026-02-27","2026-03-20","paid",22470,0,1356,21198,0,0],["2026-03-27","2026-04-17","paid",16988,0,1068,16026,0,0],["2026-04-27","2026-05-18","paid",18266,1,1117,17232,0,0],["2026-05-27","2026-06-17","paid",13878,0,866,13092,0,0],["2026-06-27","2026-07-18","paid",13413,1,822,12654,0,0],["2026-07-27","2026-08-17","paid",12122,0,728,11436,0,0],["2026-08-27","2026-09-17","paid",12421,0,744,11718,0,0],["2026-09-27","2026-10-18","paid",15614,0,964,14730,0,0],["2026-10-27","2026-11-17","paid",15690,0,987,14802,0,0],["2026-11-27","2026-12-18","paid",19659,0,1202,18546,0,0]],"p":[["2024-07",12943],["2024-08",11766],["2024-09",13401],["2024-10",14221],["2024-11",15760],["2024-12",19169],["2025-01",21821],["2025-02",22890],["2025-03",22374],["2025-04",42413],["2025-06",9064],["2025-07",12854],["2025-08",11741],["2025-09",14392],["2025-10",13642],["2025-11",16053],["2025-12",22520],["2026-01",20314],["2026-02",26164],["2026-03",22470],["2026-04",16988],["2026-05",18266],["2026-06",13878],["2026-07",13413],["2026-08",12122],["2026-09",12421],["2026-10",15614],["2026-11",15690],["2026-12",19659]]},{"name":"Markus Beer","id":"6134","sites":1,"balance":9279,"late":0,"auto":"2026-12-30","b":[["2024-07-09","2024-07-30","paid",5387,0,311,5082,0,0],["2024-08-09","2024-08-30","paid",6478,0,393,6111,0,0],["2024-09-09","2024-09-30","paid",6936,0,429,6543,0,0],["2024-10-09","2024-10-30","paid",8115,0,517,7656,0,0],["2024-11-09","2024-11-30","paid",10128,0,620,9555,0,0],["2024-12-09","2024-12-30","paid",8764,0,551,8268,0,0],["2025-01-09","2025-01-30","paid",10605,0,645,10005,0,0],["2025-02-09","2025-03-02","paid",9918,0,609,9357,0,0],["2025-03-09","2025-03-30","paid",8230,0,528,7764,0,0],["2025-04-09","2025-04-30","paid",8316,0,525,7845,0,0],["2025-05-09","2025-05-30","paid",6392,0,390,6030,0,0],["2025-06-09","2025-06-30","paid",6198,0,371,5847,0,0],["2025-07-09","2025-07-30","paid",5883,0,350,5550,0,0],["2025-08-09","2025-08-30","paid",5804,0,340,5475,0,0],["2025-09-09","2025-09-30","paid",7177,0,448,6771,0,0],["2025-10-09","2025-10-30","paid",7664,0,490,7230,0,0],["2025-11-09","2025-11-30","paid",10166,0,622,9591,0,0],["2025-12-09","2025-12-30","paid",9413,0,585,8880,0,0],["2026-01-09","2026-01-30","paid",9632,0,594,9087,0,0],["2026-02-09","2026-03-02","paid",10243,0,626,9663,0,0],["2026-03-09","2026-03-30","paid",7352,0,473,6936,0,0],["2026-04-09","2026-04-30","paid",8659,0,543,8169,0,0],["2026-05-09","2026-05-30","paid",6137,0,370,5790,0,0],["2026-06-09","2026-06-30","paid",6389,0,386,6027,0,0],["2026-07-09","2026-07-30","paid",5730,0,338,5406,0,0],["2026-08-09","2026-08-30","paid",6020,0,357,5679,0,0],["2026-09-09","2026-09-30","paid",6376,0,385,6015,0,0],["2026-10-09","2026-10-30","paid",7689,0,492,7254,0,0],["2026-11-09","2026-11-30","paid",9365,0,580,8835,0,0],["2026-12-09","2026-12-30","open",9279,0,578,8754,0,0]],"p":[["2024-07",5387],["2024-08",6478],["2024-10",6936],["2024-10",8115],["2024-12",10128],["2024-12",8764],["2025-01",10605],["2025-03",9918],["2025-03",8230],["2025-05",8316],["2025-05",6392],["2025-07",6198],["2025-07",5883],["2025-08",5804],["2025-10",7177],["2025-10",7664],["2025-12",10166],["2025-12",9413],["2026-01",9632],["2026-03",10243],["2026-03",7352],["2026-05",8659],["2026-05",6137],["2026-07",6389],["2026-07",5730],["2026-08",6020],["2026-10",6376],["2026-10",7689],["2026-12",9365]]},{"name":"Zachariah Schiller","id":"4815","sites":1,"balance":0,"late":0,"auto":null,"b":[["2024-06-24","2024-07-15","paid",6694,0,410,6315,0,0],["2024-07-24","2024-08-14","paid",6366,0,388,6006,0,0],["2024-08-24","2024-09-14","paid",6974,0,432,6579,0,0],["2024-09-24","2024-10-15","paid",8163,0,517,7701,0,0],["2024-10-24","2024-11-14","paid",9680,0,599,9132,0,0],["2024-11-24","2024-12-15","paid",11369,0,685,10725,0,0],["2024-12-24","2025-01-14","paid",11016,0,669,10392,0,0],["2025-01-24","2025-02-14","paid",13124,0,777,12381,0,0],["2025-02-24","2025-03-17","paid",13028,0,772,12291,0,0],["2025-03-24","2025-04-14","paid",9871,0,614,9312,0,0],["2025-04-24","2025-05-15","paid",8411,0,530,7935,0,0],["2025-05-24","2025-06-14","paid",7371,0,467,6954,0,0],["2025-06-24","2025-07-15","paid",6643,0,406,6267,0,0],["2025-07-24","2025-08-14","paid",6061,0,364,5718,0,0],["2025-08-24","2025-09-14","paid",7304,0,458,6891,0,0],["2025-09-24","2025-10-15","paid",7775,0,495,7335,0,0],["2025-10-24","2025-11-14","paid",9527,0,591,8988,0,0],["2025-11-24","2025-12-15","paid",11082,0,670,10455,0,0],["2025-12-24","2026-01-14","paid",11741,0,707,11076,0,0],["2026-01-24","2026-02-14","paid",12265,0,732,11571,0,0],["2026-02-24","2026-03-17","paid",12800,1,760,12075,0,0],["2026-03-24","2026-04-14","paid",9890,1,615,9330,0,0],["2026-04-24","2026-05-15","paid",9957,0,611,9393,0,0],["2026-05-24","2026-06-14","paid",7409,0,470,6990,0,0],["2026-06-24","2026-07-15","paid",6796,0,418,6411,0,0],["2026-07-24","2026-08-14","paid",6303,0,383,5946,0,0],["2026-08-24","2026-09-14","paid",6770,0,416,6387,0,0],["2026-09-24","2026-10-15","paid",7712,0,490,7275,0,0],["2026-10-24","2026-11-14","paid",9794,0,605,9240,0,0],["2026-11-24","2026-12-15","paid",10033,0,615,9465,0,0]],"p":[["2024-07",6694],["2024-08",6366],["2024-09",6974],["2024-10",8163],["2024-11",9680],["2024-12",11369],["2025-01",11016],["2025-02",13124],["2025-03",13028],["2025-04",9871],["2025-05",8411],["2025-06",7371],["2025-07",6643],["2025-08",6061],["2025-09",7304],["2025-10",7775],["2025-11",9527],["2025-12",11082],["2026-01",11741],["2026-02",12265],["2026-03",12800],["2026-04",9890],["2026-05",9957],["2026-06",7409],["2026-07",6796],["2026-08",6303],["2026-09",6770],["2026-10",7712],["2026-11",9794],["2026-12",10033]]}]
+const $=s=>document.querySelector(s),cash=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'}),num=n=>n.toLocaleString('en-US')
+const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
+const date=s=>months[+s.slice(5,7)-1]+' '+Number(s.slice(8,10))
+const views=['Overview','Ledger','Calendar','Services','Timeline']
+let view=0,user=0,year=2026,service=0,paid=false,a,rows,metrics,water
+const icon=(k,size=19)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${{
+arrow:'M4 12H20m-6-6 6 6-6 6',next:'m9 6 6 6-6 6',close:'M6 6l12 12M18 6 6 18',info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.5',alert:'M12 3 1 21h22L12 3Zm0 6v5m0 3v.2',bolt:'M14 2 4 14h7l-1 8 10-12h-7Z',drop:'M12 2Q4 11 4 15a8 8 0 0 0 16 0Q20 11 12 2Z',bill:'M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6m-6 5h5',check:'m4 12 5 5L20 6',logo:'M2 10Q6 4 12 9T22 8M2 16Q6 10 12 15T22 14'
+}[k]}"/></svg>`
+const art=`<svg class="art" viewBox="0 0 700 260" aria-hidden="true">
+<circle cx="484" cy="94" r="65" fill="#ffda79"/>
+<path fill="white" d="M125 90q5-14 24-12 20-35 46 0 20-2 24 12M530 53q10-15 28-11 23-38 50 0 16-2 26 11"/>
+<path fill="#abddd0" d="M0 260Q151 68 350 145T700 78V260"/>
+<path fill="#6ac3ac" d="M75 260Q265 96 467 176Q602 97 700 146V260"/>
+<g stroke="#397974" stroke-width="2" fill="none"><path d="M201 194 230 53 258 194M216 122h28l-36 46h45l-37-46 22-29h-15l21 29M200 93h60l-30-16-30 16M211 74h38l-19-13Z"/>
+<path d="M0 127Q113 158 200 93Q365 168 532 110T722 79M0 108Q111 139 211 74Q369 148 529 99T722 66" stroke-width="1.3"/></g>
+<defs><g id="tree"><path fill="#087868" d="M0 0q-38 7 0-92Q38 7 0 0"/><path d="M0 13v-70m0 30-9-11m9 23 10-14" stroke="#074c46" fill="none" stroke-width="2"/></g>
+<g id="house"><path fill="#fdf4db" d="M0 0v-62l42-38 42 38V0"/><path fill="#ffc385" d="M84 0v-62h89V0"/><path fill="#104f50" d="m-9-58 51-48h98l45 48H80L42-94 3-58"/>
+<path fill="#428785" d="M67-99h66l32 34H99Z"/><path stroke="#a8d5cb" d="m89-99 32 34m-10-34 32 34M83-82h66"/>
+<path fill="#186966" d="M29 0v-42h25V0m-42-43h11v19H12zm48 0h11v19H60zm42 0h20v22h-20zm36 0h20v22h-20z"/>
+<circle cx="42" cy="-65" r="7" fill="#ffad57"/></g></defs>
+<use href="#tree" transform="translate(285 194) scale(.8)"/><use href="#tree" transform="translate(313 189) scale(1.24)"/>
+<use href="#house" transform="translate(492 185) scale(.77)"/><use href="#tree" transform="translate(555 198) scale(.68)"/>
+<use href="#house" transform="translate(337 202) scale(1.08)"/>
+<use href="#tree" transform="translate(633 198) scale(1.4)"/><use href="#tree" transform="translate(678 214) scale(1.93)"/>
+<path fill="#289a80" d="M36 260Q203 176 362 198T700 162V260"/>
+<path fill="#95ddd6" d="M450 201Q212 222 506 260H245Q160 232 450 201"/>
+<path fill="#056452" d="M700 182Q560 182 465 241L390 260H700M65 260Q143 219 279 260"/>
+<path stroke="#fff" stroke-width="2" d="M330 224h38m-79 10h26m38 11h45"/>
+</svg>`
+function note(){
+ if(user===1)return ['danger','Disconnection scheduled for Dec 18','The notice requires $246.54 to keep electricity on. Another $178.39 is due Dec 26.']
+ if(user===2)return ['warn','AutoPay failed · Payment pending','A $295.32 card payment is processing. Check its status before paying again. Review your AutoPay method.']
+ if(user===0)return ['','Payment plan active','Your bill due Dec 24 includes a $100 installment. You’ve paid 2 of 6 installments.']
+ if(a.auto)return ['','AutoPay scheduled for '+date(a.auto),'Your payment is scheduled automatically. No manual payment is needed.']
+ if(!a.balance)return ['','You’re all paid up','No payment is due. Your most recent bill is available below.']
+ return ['','December bill ready','Pay by '+date(a.b.at(-1)[1])+' to stay current.']
+}
+function notice(){
+ const [type,title,copy]=note()
+ return `<div class="note ${type}">${icon(type?'alert':a.balance?'info':'check')}<div><b>${title}</b><br>${copy}</div></div>`
+}
+function balance(){
+ const b=a.b.at(-1)
+ return `<div class="summary"><div class="tag">${icon('bill')} ${a.late?'Total balance':'Amount due'}</div><div class="money">${cash(a.balance)}</div><div>${a.late?cash(a.late)+' past due':a.balance?'Due '+date(b[1])+', 2026':'No outstanding bills'}</div></div>`
+}
+const action=()=>`<button class="primary" onclick="review()">${user===1?'Review overdue amount':user===2?'Review AutoPay':a.auto?'Review scheduled payment':a.balance?'Pay bill':'View latest bill'} ${icon('arrow')}</button>`
+function topSection(){
+ const title=`<h1>Hi, ${a.name.split(' ')[0]}</h1>`,early=a.late?notice():'',later=a.late?'':notice()
+ const block=`<div class="between">${balance()}${action()}</div>`
+ switch(view){
+ case 0:return title+early+`<section class="hero">${art}${balance()}${action()}</section>`+later
+ case 1:return `<aside class="rail">${title}${early}${balance()}${action()}${later}</aside>`
+ case 2:return `<h1>Your billing year</h1><section class="ticket">${notice()}${block}</section>`
+ case 3:return `<h1>My services</h1>${early}<section class="band">${block}</section>${later}`
+ case 4:return `<h1>Account activity</h1><section class="statement">${early}${block}${later}</section>`
+ }
+}
+function overview(list){
+ const k=metrics[0],total=rows.reduce((sum,r)=>sum+(r[k]||0),0)
+ const high=Math.ceil(max(k)/4000)*40
+ const title=paid?'Payments posted':service===1?'Electricity charges':service===2?'Water charges':'Total billed'
+ const controls=`<div class="between filters"><h2>Costs & consumption</h2><div class="flex">
+ <select aria-label="Service" onchange="filter(+this.value)">
+ ${[[0,'Total'],[2,'Water'],[1,'Electricity']].map(([i,label])=>`<option value="${i}" ${i===service?'selected':''}>${label}</option>`).join('')}
+ </select>
+ <select aria-label="Billing year" onchange="year=+this.value;render()">${[2026,2025,2024].map(y=>`<option ${year===y?'selected':''}>${y}</option>`).join('')}</select>
+ </div></div>`
+ if(service===2&&!water)return `<article class="panel overview">${controls}No water service on this account. <button onclick="filter(0)">Show total</button></article>`
+ return `<article class="panel overview">${controls}
+ <div class="between"><div><small>${title} · ${year}</small><b class="total">${cash(total)}</b></div>
+ ${service?'':`<button class="switch" onclick="paid=!paid;render()">${paid?'Show charges':'Show payments'}</button>`}</div>
+ <div class="plot" style="--c:${colors[['cost','electric','water'][service]]}" role="group" aria-label="${title} by month">
+ ${[0,1,2,3,4].map(i=>`<span class="axis" style="top:${100-i*25}%">$${num(high*i/4)}</span>`).join('')}
+ <div class="bars" onpointerleave="hideMonth()">${rows.map(r=>`
+ <button class="col" aria-label="${r.month} ${year}, ${monthValues(r).map(pair=>pair.join(' ')).join(', ')}"
+ onpointerenter="showMonth(this,${r.i})" onfocus="showMonth(this,${r.i})" onclick="showMonth(this,${r.i})" onblur="hideMonth()" onkeydown="if(event.key==='Escape')hideMonth()">
+ <i style="height:${(r[k]||0)/high}%"></i><span>${r.month}</span></button>`).join('')}</div>
+ <div class="tip" hidden aria-hidden="true"></div></div>
+ <small>Hover or select a month for usage. ${paid?'Payments and usage are grouped by calendar month.':service?'Service charges exclude taxes, fees and plan installments.':'Includes taxes, fees and plan installments.'}</small></article>
+ <article class="panel list"><h2>Statements</h2>${list}</article>
+ <p class="sub" style="margin-top:18px">Est. means estimated usage. Select a statement for bill details.</p>`
+}
+function monthValues(r){
+ const values=[[paid?'Posted':'Billed',r[metrics[0]]==null?(paid?'None':'No bill'):cash(r[metrics[0]])]]
+ if(r.b){
+  for(const k of metrics.slice(1))values.push([labels[k],val(k,r[k])])
+  if(r.b[4])values.push(['Usage','Estimated'])
+ }else if(paid)values.push(['Usage','No bill'])
+ return values
+}
+function hideMonth(){
+ $('.overview .active')?.classList.remove('active')
+ $('.tip').hidden=true
+}
+function showMonth(button,i){
+ hideMonth()
+ button.classList.add('active')
+ const tip=$('.tip')
+ tip.style.setProperty('--x',(i+.5)*100/12+'%')
+ tip.innerHTML=`<b>${months[i]} ${year}</b>`+monthValues(rows[i]).map(([label,value])=>`<div class="between">${label}<strong>${value}</strong></div>`).join('')
+ tip.hidden=false
+}
+function filters(){
+ return `<div class="between filters"><h2>${['Billing history','Monthly bills','Monthly statements','Usage by service','Your year'][view]}</h2><div class="flex">
+ <div class="toggle" role="group" aria-label="Service">${['All','Electricity','Water'].map((s,i)=>`<button aria-pressed="${service===i}" onclick="filter(${i})">${s}</button>`).join('')}</div>
+ <select aria-label="Billing year" onchange="year=+this.value;render() ">${[2026,2025,2024].map(y=>`<option ${year===y?'selected':''}>${y}</option>`).join('')}</select></div></div>`
+}
+function filter(i){service=i;paid=false;render()}
+function prepare(){
+ a=accounts[user]
+ water=a.b.some(b=>b[7])
+ rows=months.map((month,i)=>{
+ const key=year+'-'+String(i+1).padStart(2,'0'),b=a.b.find(b=>b[0].startsWith(key))
+ const payments=a.p.filter(p=>p[0]===key)
+ return {month,i,b,cost:b?.[service?service*2+4:3],electric:b?.[5],water:b?.[7],paid:payments.length?payments.reduce((sum,p)=>sum+p[1],0):null}
+ })
+ metrics=[paid?'paid':'cost',...service===2?[]:['electric'],...water&&service!==1?['water']:[]]
+}
+const labels={cost:'New charges',paid:'Payments posted',electric:'Electricity',water:'Water'}
+const colors={cost:'var(--bar)',paid:'var(--bar)',electric:'#996112',water:'#1475bd'}
+const val=(k,v)=>v==null?'—':k==='electric'?num(v)+' kWh':k==='water'?num(v)+' gal':cash(v)
+const max=k=>Math.max(1,...rows.map(r=>r[k]||0))
+const key=k=>`<span class="key"><i class="dot" style="--c:${colors[k]}"></i>${labels[k]}</span>`
+function chart(k,line=false){
+ const money=['paid','cost'].includes(k),unit=money?100:1
+ const step=10**Math.floor(Math.log10(max(k)/unit)),high=Math.ceil(max(k)/unit/step*2)*step/2
+ const scale=n=>(money?'$':'')+num(n)
+ const points=rows.map((r,i)=>r[k]==null?'':`${(i+.5)*50},${108-105*r[k]/unit/high}`)
+ return `<section class="chart" style="--c:${colors[k]}"><div class="between">${key(k)}<b>${val(k,rows.reduce((n,r)=>n+(r[k]||0),0))}</b></div>
+ <div class="plot" aria-label="${labels[k]} by month, exact amounts below" role="img">${[0,.5,1].map(n=>`<span class="axis" style="top:${100-n*100}%">${scale(n*high)}</span>`).join('')}
+ <div class="bars">${rows.map(r=>`<div class="col" title="${r.month} · ${val(k,r[k])}">${line?'':`<i style="height:${(r[k]||0)/unit/high*100}%"></i>`}<span>${r.month}</span></div>`).join('')}</div>
+ ${line?`<svg class="line" viewBox="0 0 600 110" preserveAspectRatio="none">${points.map((p,i)=>p?`${points[i-1]?`<polyline points="${points[i-1]} ${p}" fill="none" stroke="currentColor" style="color:var(--c)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`:''}<circle cx="${p.split(',')[0]}" cy="${p.split(',')[1]}" r="4" fill="var(--c)"/>`:'').join('')}</svg>`:''}</div></section>`
+}
+const status=b=>`<span class="status ${b[2]}">${b[2]==='open'?'Unpaid':b[2]==='overdue'?'Overdue':'Paid'}</span>`
+function track(r,k){return `<span>${val(k,r[k])}<span class="track"><i style="--c:${colors[k]};width:${100*(r[k]||0)/max(k)}%"></i></span></span>`}
+function item(r){
+ const b=r.b
+ if(!b&&!r.paid)return ''
+ const heading=b?date(b[0]):r.month,tag=b?status(b):'<small>No bill</small>',est=b?.[4]?' · Est.':''
+ const open=`onclick="detail(${r.i})"`
+ if(view===1)return `<button class="row ledger" ${open}><span>${r.month}${est}<small>${tag}</small></span>${metrics.map(k=>track(r,k)).join('')}</button>`
+ if(view===2)return `<button class="tile" ${open}><span class="between">${r.month}${est}${tag}</span>${metrics.map(k=>`<small>${labels[k]}</small>${track(r,k)}`).join('')}</button>`
+ return `<button class="row" ${open}>${icon('bill')}<span>${heading}${est}<small>${metrics.slice(1).map(k=>val(k,r[k])).join(' · ')}</small></span><span class="right">${val(metrics[0],r[metrics[0]])}<small>${tag}</small></span>${icon('next')}</button>`
+}
+function history(){
+ const list=rows.slice().reverse().map(item).join('')
+ if(view===0)return overview(list)
+ const charts=`<div class="charts">${metrics.map(k=>chart(k,view===4||k!=='cost'&&k!=='paid')).join('')}</div>`
+ if(view===1)return `<div class="row ledger"><span>Bill</span>${metrics.map(key).join('')}</div>`+list
+ if(view===2)return `<div class="calendar">${rows.map(item).join('')}</div>`
+ if(view===3)return `<div class="lanes">${metrics.slice(1).map(k=>{
+ const n=k==='electric'?6:8,old=rows
+ rows=rows.map(r=>({...r,cost:r.b?.[n]}))
+ const content=`<article class="panel" style="--c:${colors[k]}"><h2>${icon(n===6?'bolt':'drop',25)}${labels[k]}</h2>${chart('cost')}${chart(k,true)}<h3>Service charges</h3>${rows.slice().reverse().filter(r=>r.b).map(r=>`<button class="row" onclick="detail(${r.i})">${r.month}${r.b[4]?' · Est.':''} ${status(r.b)}<span class="right">${cash(r.cost)}<small>${val(k,r[k])}</small></span>${icon('next')}</button>`).join('')}</article>`
+ rows=old;return content}).join('')}</div>`+(!service?`<details><summary>Combined bills and posted payments</summary>${chart('paid')}${list}${paymentList()}</details>`:'')
+ if(view===4)return charts+`<h2>Bill timeline</h2><div class="timeline">${list}</div>`
+
+}
+function paymentList(){return rows.filter(r=>r.paid).map(r=>`<p>${r.month} · ${cash(r.paid)} posted</p>`).join('')}
+function render(){
+ const focus=document.activeElement,sel=focus.getAttribute('aria-label'),click=focus.getAttribute('onclick')
+ prepare()
+ document.body.className='v'+view
+ $('nav').innerHTML=`<div class="flex">${views.map((s,i)=>`<button aria-label="${s}" aria-pressed="${view===i}" onclick="view=${i};if(view===3)paid=false;render();scrollTo(0,0)">0${i+1}<span class="names">  ${s}</span></button>`).join('')}</div>
+ <div class="flex"><label for="who">View as </label><select id="who" aria-label="Customer" onchange="user=+this.value;service=0;year=2026;paid=false;render();scrollTo(0,0)">${accounts.map((x,i)=>`<option value="${i}" ${user===i?'selected':''}>${x.name.split(' ')[0]} ${x.name.split(' ').at(-1)}</option>`).join('')}</select><button onclick="research()">Design notes</button></div>`
+ $('header').innerHTML=`<div class="wrap between"><div class="brand">${icon('logo')}Current</div><div class="flex"><div><b>${a.name.split(' ')[0]} ${a.name.split(' ').at(-1)}</b><small>Account ••${a.id} · ${a.sites} ${a.sites===1?'property':'properties'}</small></div><span class="avatar">${a.name[0]+a.name.split(' ').at(-1)[0]}</span></div></div>`
+ const tools=!service&&view!==3?`<div class="flex" style="margin-bottom:16px"><button onclick="paid=!paid;render()" aria-pressed="${paid}">${paid?'Show charges':'Show payments'} ${icon('arrow',16)}</button><small>${paid?'Posted by month · Status refers to the bill':'Charges by statement month'}</small></div>`:'<small style="margin-bottom:16px">Service charges exclude tax, fees and plan installments. Status applies to the whole bill.</small>'
+ const body=view===0?history():filters()+(service===2&&!water?`<div class="panel">No water service on this account. <button onclick="filter(0)">Show all bills</button></div>`:tools+history()+`<p class="sub" style="margin-top:18px">Est. means estimated usage. Missing months have no record. Select a bill for details.</p>`)
+ $('#account').innerHTML=`<div class="${view===1?'split':view===4?'story':''}" style="--n:${metrics.length}">${topSection()}<section style="min-width:0">${body}</section></div>`
+ if(sel||click)$(sel?`[aria-label="${sel}"]`:`[onclick="${click}"]`)?.focus({preventScroll:true})
+}
+function modal(title,body){
+ const d=$('dialog')
+ d.innerHTML=`<div class="between"><h2 id="title">${title}</h2><button aria-label="Close" onclick="this.closest('dialog').close()">${icon('close')}</button></div>${body}`
+ d.showModal();d.scrollTop=0
+}
+function detail(i){
+ const {b,month,paid}=rows[i]
+ const pair=(label,n)=>`<div class="between"><span>${label}</span><b>${cash(n)}</b></div>`
+ modal(month+' '+year,(b?`<p>${status(b)}  Issued ${date(b[0])} · Due ${date(b[1])}, ${b[1].slice(0,4)}</p>
+ <h3>Whole statement · ${a.sites===1?'1 property':'2 properties'}</h3>
+ ${pair('Electricity · '+val('electric',b[5]),b[6])}
+ ${b[7]?pair('Water · '+val('water',b[7]),b[8]):''}
+ ${pair('Taxes, fees and any plan installment',b[3]-b[6]-b[8])}
+ ${pair('New charges',b[3])}
+ ${b[4]?'<p>Includes an estimated meter reading.</p>':''}`:'<p>No statement issued.</p>')+
+ `<p>Account payments posted in ${month} · ${paid?cash(paid):'None recorded'}</p><small>Payments may cover earlier bills. New charges exclude previous balances.</small>`)
+}
+function review(){
+ if(!a.balance)return detailLatest()
+ modal(user===2?'Review AutoPay':a.auto?'Scheduled payment':'Payment review',notice()+`<p>Account balance · <b>${cash(a.balance)}</b></p>${a.late?'<p>Past due · '+cash(a.late)+'</p>':''}<p>Preview only. Payments and account changes are disabled.</p>`)
+}
+function detailLatest(){
+ const keep=year;year=2026;prepare();detail(+a.b.at(-1)[0].slice(5,7)-1);year=keep;prepare()
+}
+function research(){
+ const notes=[
+ ['Overview','Recommended for occasional visits. The balance comes first. One monthly cost chart sits above statements. Choose Total, Water or Electricity and hover, focus or tap a month for consumption.','Card, Alert, Chart, Select, Button'],
+ ['Ledger','Best for comparing exact amounts. The payment panel stays in view alongside horizontal bars scaled within each column. On phones the panel moves above the ledger. Three measures leave little space for dates.','Table, Progress, Badge'],
+ ['Calendar','Best for finding a known month. Each tile is a bill with bars scaled to the year’s maximum for each measure. Four columns become two on phones. Comparing adjacent values is easier than seeing a continuous trend.','Card, Progress, Dialog'],
+ ['Services','Best for households with both services. Parallel columns separate units and subtotals, then stack on phones. Open the combined section for payments. Single-service customers gain little from this split.','Card, Chart, Collapsible'],
+ ['Timeline','Best for reading bills in order on a phone. A centered statement leads into trend lines and a dated feed. The narrow layout gives up desktop space and older bills sit farther down.','Separator, Chart, Dialog']
+ ]
+ modal('Design notes',`<p>Which layout helps an occasional visitor spot a payment risk and understand a change in cost?</p>
+ <p><b>Start with 01.</b> Try Victor for both services, Garrick for disconnection, Liliane for failed AutoPay and Bella for a zero balance. The top controls belong to this study.</p>
+ ${notes.map(([name,text,components],i)=>`<h3>0${i+1}   ${name}</h3>${text}<small>shadcn/ui · ${components}</small>`).join('')}
+ <h3>What informed these proposals</h3>
+ <p><a href="https://www.seattle.gov/Documents/Departments/SPU/AboutUs/Portal_Demo.pdf#page=4">Seattle’s utility portal walkthrough</a> groups current bills and usage by utility. Option 04 carries that idea into one account while retaining a single balance.</p>
+ <p><a href="https://design-system.service.gov.uk/components/notification-banner/">GOV.UK’s banner guidance</a> warns that users can miss banners. Urgent dates and required amounts belong alongside the balance. A pending payment replaces the pay button with review.</p>
+ <p>The starter has a greeting and a placeholder. It uses React 19, Tailwind 4 and Geist without a component kit. <a href="https://ui.shadcn.com/docs/tailwind-v4">shadcn/ui supports this stack</a> and its <a href="https://ui.shadcn.com/docs/components/base/chart">Chart uses Recharts</a>. In Overview, plot dollars and show kWh and gallons in the tooltip. Keep the exact values in the list.</p>
+ <h3>Scope and assumptions</h3>
+ <p>These are independent HTML prototypes with native controls, inline charts and a proposed Current wordmark. They work offline. The component mappings describe a future implementation.</p>
+ <p>Snapshot · Dec 15, 2026 · All eight fixtures, up to 30 statements each. The starter API needs a higher limit than its default 13. Totals combine properties. Only a scheduled notice establishes a shutoff date. No age threshold is assumed.</p>
+ <p>New charges include tax, fees and plan installments. Service views use fixed and usage line items identified by description. Production needs an explicit service field. Posted payments use UTC posting month and cannot be apportioned by utility. The fixture history is partial in 2024.</p>`)
+}
+render()
+</script>
+</html>

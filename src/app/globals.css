@@ -8,3 +8,29 @@
 body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
+
+@theme {
+  --color-primary: #006755;
+  --color-primary-foreground: #fff;
+  --color-foreground: #122f35;
+  --color-muted-foreground: #53686d;
+  --color-border: #dbe4e3;
+  --color-input: #cad8d6;
+  --color-ring: #007561;
+  --color-destructive: #942918;
+}
+
+#view-as {
+  min-width: 0;
+}
+
+.balance {
+  background: #def4ed url("/neighborhood.svg") right bottom / 62% auto no-repeat;
+}
+
+@media (max-width: 700px) {
+  .balance {
+    background-size: 100% auto;
+    padding-bottom: 34%;
+  }
+}

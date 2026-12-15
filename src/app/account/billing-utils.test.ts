@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { billSchema } from "@/server/domain/bill";
 import fixture from "../../../data/accounts/acct_48xuphizy7.json";
-import { getHistory } from "./billing-utils";
+import { paymentSchema } from "@/server/domain/payment";
+import { getHistory, postedByMonth } from "./billing-utils";
 
 const bills = billSchema.array().parse(fixture.bills);
 const december = bills[bills.length - 1];
@@ -54,5 +55,23 @@ describe("billing history", () => {
     });
     expect(getHistory(statements, 2026, "electric").months[11].estimated).toBe(false);
     expect(getHistory(statements, 2026, "water").months[11].estimated).toBe(true);
+  });
+});
+
+describe("posted payments", () => {
+  it("sums settled amounts by UTC posting month and excludes other years and attempts", () => {
+    const payment = paymentSchema.parse(fixture.payments[0]);
+    const posted = { ...payment, status: "posted" as const, posted_at: "2026-03-01T00:10:00Z", amount_cents: 1200 };
+    const months = postedByMonth([
+      posted,
+      { ...posted, amount_cents: 350 },
+      { ...posted, status: "failed" },
+      { ...posted, status: "pending", posted_at: null },
+      { ...posted, status: "reversed" },
+      { ...posted, posted_at: "2025-03-01T00:10:00Z" },
+    ], 2026);
+    expect(months).toHaveLength(12);
+    expect(months[1]).toBeNull();
+    expect(months[2]).toBe(1550);
   });
 });

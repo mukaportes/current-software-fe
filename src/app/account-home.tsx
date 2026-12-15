@@ -1,21 +1,27 @@
 "use client";
 
+import { useRef } from "react";
+import { Waves } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { useTRPC } from "@/trpc/client";
 import { AccountSummary } from "./account/account-summary";
 import { BillingHistory } from "./account/billing-history";
+import { PaymentDialog } from "./account/payment-dialog";
+import { summaryDetails } from "./account/summary-details";
 import { dateLabel } from "./account/formatters";
 
 export function AccountHome() {
+  const paymentDialog = useRef<HTMLDialogElement>(null);
   const trpc = useTRPC();
   const account = useQuery(trpc.me.account.queryOptions());
   const clock = useQuery(trpc.system.clock.queryOptions());
   const bills = useQuery(trpc.me.bills.queryOptions({ limit: 36 }));
-  const payments = useQuery(trpc.me.payments.queryOptions());
+  const payments = useQuery(trpc.me.payments.queryOptions({ limit: 50 }));
   const activity = useQuery(trpc.me.activity.queryOptions());
 
   if (account.error?.data?.code === "UNAUTHORIZED")
-    return <p>Pick a customer in the dev bar above to see their account.</p>;
+    return <p className="p-8 text-center">Pick a customer in the dev bar above to see their account.</p>;
 
   const queries = [account, clock, bills, payments, activity];
   if (queries.some((query) => query.isError)) {
@@ -23,45 +29,66 @@ export function AccountHome() {
       <div role="alert" className="rounded-2xl border border-zinc-200 bg-white p-6">
         <h1 className="text-xl font-semibold">We couldn’t load your account</h1>
         <p className="mt-2 text-zinc-600">Your balance and billing details are unavailable.</p>
-        <button
-          className="mt-4 rounded-lg bg-teal-800 px-4 py-2 font-medium text-white hover:bg-teal-900"
+        <Button
+          className="mt-4"
           onClick={() => queries.forEach((query) => { if (query.isError) void query.refetch(); })}
         >
           Try again
-        </button>
+        </Button>
       </div>
     );
   }
 
   if (!account.data || !clock.data || !bills.data || !payments.data || !activity.data)
-    return <p role="status" className="text-zinc-600">Loading your account…</p>;
+    return <p role="status" className="p-8 text-center text-muted-foreground">Loading your account…</p>;
 
   const today = clock.data.now.slice(0, 10);
+  const { customer, account_number, premises } = account.data;
+  const summary = summaryDetails({
+    account: account.data,
+    bills: bills.data,
+    notices: activity.data.notices,
+    payments: payments.data,
+    today,
+  });
+  const onPay = summary.showPay ? () => paymentDialog.current?.showModal() : undefined;
+  const container = "mx-auto w-[92%] max-w-[1160px]";
   return (
-    <div className="space-y-8">
-      <header className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <p className="mb-1 text-sm font-medium text-teal-800">
-            Account ending in {account.data.account_number.slice(-4)}
-          </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Hi, {account.data.customer.first_name}
-          </h1>
+    <>
+      <header className="border-b border-border bg-white">
+        <div className={`${container} flex min-h-[74px] flex-wrap items-center justify-between gap-2 py-3`}>
+          <div className="flex items-center gap-2 text-2xl font-bold tracking-tight">
+            <Waves aria-hidden className="size-8 text-primary" /> Current
+          </div>
+          <div className="flex items-center gap-3">
+            <div>
+              <p className="text-sm font-semibold">{customer.first_name} {customer.last_name}</p>
+              <p className="text-xs text-muted-foreground">
+                Account ••{account_number.slice(-4)} · {premises.length} {premises.length === 1 ? "property" : "properties"}
+              </p>
+            </div>
+            <span aria-hidden className="hidden size-10 place-items-center rounded-full bg-teal-50 font-semibold text-primary sm:grid">
+              {customer.first_name[0]}{customer.last_name[0]}
+            </span>
+          </div>
         </div>
-        <p className="text-sm text-zinc-600">As of {dateLabel(today)}</p>
       </header>
-      <AccountSummary
-        account={account.data}
-        bills={bills.data}
-        notices={activity.data.notices}
-        payments={payments.data}
-        today={today}
-      />
-      <BillingHistory
-        account={account.data}
-        bills={bills.data}
-        currentYear={Number(today.slice(0, 4))}
-      />
-    </div>
+      <div className={`${container} space-y-5 pt-6 pb-16 sm:space-y-6 sm:pt-8`}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Hi, {customer.first_name}</h1>
+          <p className="text-sm text-muted-foreground">As of {dateLabel(today)}</p>
+        </div>
+        <AccountSummary account={account.data} summary={summary} onPay={onPay} />
+        {summary.showPay && <PaymentDialog ref={paymentDialog} summary={summary} />}
+        <BillingHistory
+          onPay={onPay}
+          key={account.data.account_id}
+          account={account.data}
+          bills={bills.data}
+          payments={payments.data}
+          currentYear={Number(today.slice(0, 4))}
+        />
+      </div>
+    </>
   );
 }

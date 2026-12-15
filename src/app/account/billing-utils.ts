@@ -1,3 +1,4 @@
+import type { Payment } from "@/server/domain/payment";
 import type { Bill, BillLineItem } from "@/server/domain/bill";
 
 export type Service = "all" | "electric" | "water";
@@ -70,4 +71,17 @@ export function getHistory(bills: Bill[], year: number, service: Service) {
   }
   rows.sort((a, b) => b.bill.statement_date.localeCompare(a.bill.statement_date));
   return { months, rows };
+}
+
+// A payment may settle several bills. Only aggregate it at account level.
+export function postedByMonth(payments: Payment[], year: number) {
+  const totals = Array<number | null>(12).fill(null);
+  for (const payment of payments) {
+    if (payment.status !== "posted" || !payment.posted_at) continue;
+    const posted = new Date(payment.posted_at);
+    if (posted.getUTCFullYear() !== year) continue;
+    const index = posted.getUTCMonth();
+    totals[index] = (totals[index] ?? 0) + payment.amount_cents;
+  }
+  return totals;
 }
