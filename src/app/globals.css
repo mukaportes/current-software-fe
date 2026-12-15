@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+@source not "../../.skills";
+@source not "../../docs";
+
 @theme inline {
   --font-sans: var(--font-hanken), Arial, sans-serif;
   --font-display: var(--font-schibsted), Arial, sans-serif;
