@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { billSchema } from "@/server/domain/bill";
 import fixture from "../../../data/accounts/acct_48xuphizy7.json";
 import { paymentSchema } from "@/server/domain/payment";
-import { getHistory, postedByMonth } from "./billing-utils";
+import { getHistory, postedByMonth, statementPage } from "./billing-utils";
 
 const bills = billSchema.array().parse(fixture.bills);
 const december = bills[bills.length - 1];
@@ -55,6 +55,25 @@ describe("billing history", () => {
     });
     expect(getHistory(statements, 2026, "electric").months[11].estimated).toBe(false);
     expect(getHistory(statements, 2026, "water").months[11].estimated).toBe(true);
+  });
+});
+
+describe("statement pages", () => {
+  const { rows } = getHistory(bills, 2026, "all");
+
+  it("shows the newest ten first and the remaining statements once", () => {
+    const first = statementPage(rows, 1);
+    const last = statementPage(rows, 2);
+    expect(first.items).toHaveLength(10);
+    expect(first.items[0].bill).toBe(december);
+    expect(last.items).toHaveLength(2);
+    expect([...first.items, ...last.items]).toEqual(rows);
+  });
+
+  it("avoids an empty second page when only ten statements match", () => {
+    const ten = rows.slice(0, 10);
+    expect(statementPage(ten, 2)).toMatchObject({ page: 1, pageCount: 1, items: ten });
+    expect(statementPage([], 1).items).toEqual([]);
   });
 });
 

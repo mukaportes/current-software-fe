@@ -73,6 +73,16 @@ export function getHistory(bills: Bill[], year: number, service: Service) {
   return { months, rows };
 }
 
+const statementsPerPage = 10;
+
+export function statementPage(rows: Row[], requestedPage: number) {
+  const pageCount = Math.ceil(rows.length / statementsPerPage);
+  const page = Math.max(1, Math.min(requestedPage, pageCount));
+  const start = (page - 1) * statementsPerPage;
+  const items = rows.slice(start, start + statementsPerPage);
+  return { items, page, pageCount, start };
+}
+
 // A payment may settle several bills. Only aggregate it at account level.
 export function postedByMonth(payments: Payment[], year: number) {
   const totals = Array<number | null>(12).fill(null);
